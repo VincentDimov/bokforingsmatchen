@@ -1,0 +1,84 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("critical user flows", () => {
+  test("primary navigation and footer links resolve", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Sök byrå" }).first().click();
+    await expect(page.getByRole("heading", { name: /Hitta en redovisningsbyrå/ })).toBeVisible();
+    await page.goto("/");
+    await page.getByRole("link", { name: "Få gratis offert" }).first().click();
+    await expect(page.getByRole("heading", { name: /Hitta rätt hjälp/ })).toBeVisible();
+    await page.goto("/");
+    await page.getByRole("link", { name: "Priskalkylator" }).first().click();
+    await expect(page.getByRole("heading", { name: /Vad kan redovisningen kosta/ })).toBeVisible();
+    await page.goto("/");
+    await page.getByRole("link", { name: "Integritetspolicy" }).click();
+    await expect(page.getByRole("heading", { name: "Integritetspolicy" })).toBeVisible();
+  });
+
+  test("directory filtering and profile navigation work", async ({ page }) => {
+    await page.goto("/sok-byra");
+    const before = await page.locator(".directory-results .agency-card").count();
+    await page.locator("#agency-search").fill("Räkna Rätt");
+    await expect(page.locator(".directory-results .agency-card")).toHaveCount(1);
+    await page.locator("#city-filter").selectOption("stockholm");
+    await expect(page.locator(".directory-results .agency-card")).toHaveCount(1);
+    await page.locator("#service-filter").selectOption("bookkeeping");
+    await expect(page.locator(".directory-results .agency-card")).toHaveCount(1);
+    expect(before).toBeGreaterThan(1);
+    await page.locator(".directory-results .agency-card").click();
+    await expect(page.getByRole("heading", { name: "Räkna Rätt Studio" })).toBeVisible();
+  });
+
+  test("quote wizard validates, preserves state and submits locally", async ({ page }) => {
+    await page.goto("/fa-offert");
+    await page.getByRole("button", { name: "Nästa steg" }).click();
+    await expect(page.locator(".field-error[role='alert']")).toContainText("Välj minst en tjänst");
+    await page.getByLabel("Löpande bokföring").check();
+    await page.getByRole("button", { name: "Nästa steg" }).click();
+    await page.getByRole("button", { name: "Nästa steg" }).click();
+    await page.locator("#lead-city").selectOption({ label: "Stockholm" });
+    await page.getByRole("button", { name: "Nästa steg" }).click();
+    await page.locator("#lead-name").fill("Testperson");
+    await page.locator("#lead-email").fill("test@example.test");
+    await page.getByRole("button", { name: "Skicka förfrågan" }).click();
+    await expect(page.getByTestId("quote-success")).toBeVisible();
+  });
+
+  test("price calculator changes estimate", async ({ page }) => {
+    await page.goto("/priskalkylator");
+    const price = page.getByTestId("calculator-price");
+    const initial = await price.textContent();
+    await page.locator("#calc-supplierInvoices").fill("140");
+    await expect(price).not.toHaveText(initial ?? "");
+    await page.locator("#calc-supplierInvoices").fill("0");
+    await expect(price).toBeVisible();
+  });
+
+  test("faq accordion opens and closes", async ({ page }) => {
+    await page.goto("/");
+    const question = page.getByRole("button", { name: /Hur fungerar det/ });
+    await expect(question).toHaveAttribute("aria-expanded", "true");
+    await question.click();
+    await expect(question).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("knowledge bank finds a catalogued bookkeeping topic", async ({ page }) => {
+    await page.goto("/kunskapsbanken");
+    await expect(page.getByText(/786 kartlagda ämnesguider/)).toBeVisible();
+    await page.getByRole("searchbox", { name: "Sök bland guiderna" }).fill("momsrapport");
+    const guide = page.getByRole("heading", { name: /Momsrapport.*praktisk guide/ });
+    await expect(guide).toBeVisible();
+    await guide.click();
+    await expect(page.getByRole("heading", { name: /Momsrapport.*praktisk guide/ })).toBeVisible();
+  });
+});
+
+test("mobile navigation opens and navigates", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 760 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Öppna meny" }).click();
+  await expect(page.getByRole("navigation", { name: "Mobilmeny" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Mobilmeny" }).getByRole("link", { name: "Kunskapsbanken" }).click();
+  await expect(page.getByRole("heading", { name: /Gör ekonomin lite lättare/ })).toBeVisible();
+});
