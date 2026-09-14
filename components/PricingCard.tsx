@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export function PricingCard({
   name,
@@ -13,16 +16,17 @@ export function PricingCard({
   features: string[];
   featured?: boolean;
 }) {
+  const { t } = useLanguage();
   return (
     <article className={featured ? "pricing-card featured" : "pricing-card"}>
-      {featured && <span className="pricing-badge">Mest populär</span>}
+      {featured && <span className="pricing-badge">{t("Mest populär", "Most popular")}</span>}
       <p className="pricing-name">{name}</p>
-      <h3>{price}<small>/ mån</small></h3>
+      <h3>{price}<small>{t("/ mån", "/ month")}</small></h3>
       <p>{description}</p>
       <ul>
         {features.map((feature) => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}
       </ul>
-      <Link className={featured ? "button button-primary" : "button button-outline"} href="/anslut-foretag">Kom igång</Link>
+      <Link className={featured ? "button button-primary" : "button button-outline"} href="/anslut-foretag">{t("Kom igång", "Get started")}</Link>
     </article>
   );
 }

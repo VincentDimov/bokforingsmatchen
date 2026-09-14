@@ -1,4 +1,11 @@
-import type { Article, ArticleCategory, ArticleVisual } from "./types";
+import type {
+  Article,
+  ArticleCategory,
+  ArticleVisual,
+  KnowledgeSourceSection,
+} from "./types";
+import type { Locale } from "@/lib/i18n";
+import { getEnglishCatalogTitle } from "./catalog-titles.en";
 
 /**
  * Local coverage index built from public topic identifiers only. Every
@@ -794,12 +801,7 @@ const sourceTopicManifest = [
   "redovisningsnormer|varulager-k3",
 ] as const;
 
-type SourceSection =
-  | "bokforing"
-  | "deklaration"
-  | "ekonomistyrning"
-  | "redovisningsnormer"
-  | "blogg";
+type SourceSection = KnowledgeSourceSection;
 
 type LocalTopic = {
   section: SourceSection;
@@ -1066,6 +1068,7 @@ function createCatalogArticle({ section, slug }: LocalTopic, index: number): Art
     title: `${title} \u2013 praktisk guide`,
     excerpt: `En lokalt skriven introduktion till ${title.toLocaleLowerCase("sv-SE")}, med fr\u00e5gor och kontrollpunkter f\u00f6r f\u00f6retagets ekonomi.`,
     category: meta.category,
+    sourceSection: section,
     publishedAt: "2026-08-01",
     readingTime: section === "redovisningsnormer" ? 6 : 4,
     author: "Redaktionen p\u00e5 Bokf\u00f6ringsmatchen",
@@ -1093,5 +1096,123 @@ export const catalogTopics = sourceTopicManifest.map(parseTopic);
 
 export const catalogArticles: Article[] = catalogTopics.map(createCatalogArticle);
 
-export const catalogTopicCount = catalogTopics.length;
+const englishSectionMeta: Record<SourceSection, GuideCopy> = {
+  bokforing: {
+    category: "Bokföring",
+    label: "Bookkeeping guide",
+    intro: (topic) => `${topic} is an area where clear supporting documents and a consistent routine make a real difference. This locally written guide helps you structure the issue before deciding how to account for it.`,
+    firstHeading: "Start with the business transaction",
+    firstText: (topic) => `Start with what actually happened in the business and the document that supports it. For ${topic.toLocaleLowerCase("en-GB")}, the date, amount, counterparty and purpose should remain traceable afterwards.`,
+    checklist: [
+      "Collect the original supporting document and connect it to the correct transaction.",
+      "Check the period, payment route and any VAT before recording it.",
+      "Flag uncertainties so they can be resolved before the next close.",
+    ],
+    secondHeading: "Make the decision traceable",
+    secondText: (topic) => `A short note explaining the assessment of ${topic.toLocaleLowerCase("en-GB")} can save considerable time during reconciliation, year-end closing or a handover.`,
+    note: "The treatment may depend on the company form, transaction details and current rules. Check uncertain cases with an accounting adviser or the relevant authority guidance.",
+  },
+  deklaration: {
+    category: "Skatt & moms",
+    label: "Tax-return guide",
+    intro: (topic) => `${topic} often requires figures in the accounts to be traceable to the correct period and supporting documents. This locally written workflow helps you prepare without missing key checks.`,
+    firstHeading: "Gather the facts before completing forms",
+    firstText: (topic) => `When working with ${topic.toLocaleLowerCase("en-GB")}, the process is easier when documents, reconciliations and previous decisions are collected before you start entering figures.`,
+    checklist: [
+      "Reconcile relevant accounts against documents and bank transactions.",
+      "Note anything that differs from the company’s normal activity.",
+      "Store calculations and reasoning with the other tax-return records.",
+    ],
+    secondHeading: "Plan checks and deadlines",
+    secondText: (topic) => `Set an internal review point before the formal deadline. This leaves time to check ${topic.toLocaleLowerCase("en-GB")} against current rules or ask for help if something is unclear.`,
+    note: "Tax-return rules and dates change. This guide is general information; always verify what applies to your circumstances.",
+  },
+  ekonomistyrning: {
+    category: "Företagande",
+    label: "Financial-management guide",
+    intro: (topic) => `${topic} becomes useful when it helps you make a concrete decision. This local introduction focuses on using the concept in the company’s regular financial follow-up.`,
+    firstHeading: "Connect the measure to a decision",
+    firstText: (topic) => `Decide which question ${topic.toLocaleLowerCase("en-GB")} should help answer: pricing, capacity, prioritisation or follow-up. A simple model people understand is often more valuable than a detailed one nobody uses.`,
+    checklist: [
+      "Describe the decision that needs support.",
+      "Choose a small set of consistent inputs and document the assumptions.",
+      "Review the outcome and adjust the model as the business changes.",
+    ],
+    secondHeading: "Make follow-up recurring",
+    secondText: (topic) => `Use ${topic.toLocaleLowerCase("en-GB")} in the same rhythm as monthly reporting or planning. This shows changes over time instead of providing only a snapshot.`,
+    note: "A calculation or key figure supports a decision; it is not a truth in itself. Record the assumptions and test how the conclusion changes when they change.",
+  },
+  redovisningsnormer: {
+    category: "Redovisningstips",
+    label: "Accounting-standards guide",
+    intro: (topic) => `${topic} belongs to a regulatory area where it is important to distinguish basic principles, the company’s circumstances and the required documentation. This locally written overview helps you ask the right questions.`,
+    firstHeading: "Identify the applicable framework",
+    firstText: (topic) => `Start by identifying the company type, report and relevant date. For ${topic.toLocaleLowerCase("en-GB")}, the correct approach may depend on both the chosen accounting framework and the specific event.`,
+    checklist: [
+      "Identify the report, period and relevant event.",
+      "Retain support for assessments and material assumptions.",
+      "Check that presentation and disclosures agree with the accounts.",
+    ],
+    secondHeading: "Document the assessment",
+    secondText: (topic) => `When ${topic.toLocaleLowerCase("en-GB")} requires judgement, record the reasoning while the details are fresh. This makes review and next year’s work clearer.`,
+    note: "Accounting standards can be detailed and situation-specific. Seek qualified help when an assessment could materially affect the reporting.",
+  },
+  blogg: {
+    category: "Företagande",
+    label: "Business guide",
+    intro: (topic) => `${topic} can affect the company’s financial planning. This locally written overview helps you capture the questions that matter before taking action.`,
+    firstHeading: "Define the situation",
+    firstText: (topic) => `First put ${topic.toLocaleLowerCase("en-GB")} into context: who is affected, which supporting documents exist and which period does the matter concern?`,
+    checklist: [
+      "Collect the relevant supporting information in one place.",
+      "Separate facts, assumptions and points that require verification.",
+      "Create a simple timeline for the next steps.",
+    ],
+    secondHeading: "Check before proceeding",
+    secondText: (topic) => `When the issue concerns ${topic.toLocaleLowerCase("en-GB")}, it is better to verify the circumstances in good time than to correct them afterwards.`,
+    note: "General information cannot replace an assessment of a specific situation. Use current primary sources or professional advice when a decision has financial significance.",
+  },
+};
 
+function createEnglishCatalogArticle({ section, slug }: LocalTopic, index: number): Article {
+  const meta = englishSectionMeta[section];
+  const title = getEnglishCatalogTitle(slug);
+  const tone = visualTones[index % visualTones.length];
+  return {
+    slug,
+    title: `${title} – practical guide`,
+    excerpt: `A locally written introduction to ${title.toLocaleLowerCase("en-GB")}, with questions and checkpoints for your company’s finances.`,
+    category: meta.category,
+    sourceSection: section,
+    publishedAt: "2026-08-01",
+    readingTime: section === "redovisningsnormer" ? 6 : 4,
+    author: "The Bokföringsmatchen editorial team",
+    image: null,
+    visual: {
+      tone,
+      label: meta.label,
+      alt: `Abstract local illustration for the guide ${title}`,
+    },
+    content: [
+      { type: "paragraph", text: meta.intro(title) },
+      { type: "heading", level: 2, text: meta.firstHeading },
+      { type: "paragraph", text: meta.firstText(title) },
+      { type: "list", items: meta.checklist },
+      { type: "heading", level: 2, text: meta.secondHeading },
+      { type: "paragraph", text: meta.secondText(title) },
+      { type: "callout", title: "Good to remember", text: meta.note },
+    ],
+    seoTitle: `${title} – practical guide | Bokföringsmatchen`,
+    seoDescription: `An original guide to ${title.toLocaleLowerCase("en-GB")} for businesses that want clearer financial routines.`,
+  };
+}
+
+let englishCatalogCache: Article[] | undefined;
+
+export function getCatalogArticles(locale: Locale = "sv"): Article[] {
+  if (locale === "sv") return catalogArticles;
+  englishCatalogCache ??= catalogTopics.map(createEnglishCatalogArticle);
+  return englishCatalogCache;
+}
+
+export const catalogTopicCount = catalogTopics.length;

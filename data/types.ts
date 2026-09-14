@@ -38,6 +38,48 @@ export type ArticleCategory =
 
 export type FaqCategory = "general" | "pricing" | "quote" | "city";
 
+/** High-level navigation groups used by the knowledge-bank side menu. */
+export type KnowledgeCategoryId =
+  | "bookkeeping"
+  | "tax"
+  | "payroll"
+  | "management"
+  | "standards"
+  | "business";
+
+export type KnowledgeSubcategoryId =
+  | "bookkeeping-records"
+  | "bookkeeping-purchases"
+  | "bookkeeping-sales"
+  | "bookkeeping-assets"
+  | "bookkeeping-finance"
+  | "bookkeeping-closing"
+  | "tax-vat"
+  | "tax-declaration"
+  | "tax-deductions"
+  | "payroll-payroll"
+  | "payroll-benefits"
+  | "payroll-expenses"
+  | "management-planning"
+  | "management-calculation"
+  | "management-performance"
+  | "management-quality"
+  | "standards-law"
+  | "standards-k1-k2"
+  | "standards-k3"
+  | "standards-reporting"
+  | "business-start"
+  | "business-systems"
+  | "business-advice";
+
+/** The broad section a topic came from in the local knowledge-bank catalog. */
+export type KnowledgeSourceSection =
+  | "bokforing"
+  | "deklaration"
+  | "ekonomistyrning"
+  | "redovisningsnormer"
+  | "blogg";
+
 export interface Service {
   id: ServiceId;
   name: string;
@@ -123,12 +165,22 @@ export interface Article {
   seoTitle: string;
   seoDescription: string;
   featured?: boolean;
+  /** Internal navigation metadata; not source-publisher content. */
+  sourceSection?: KnowledgeSourceSection;
+  knowledgeCategory?: KnowledgeCategoryId;
+  knowledgeSubcategory?: KnowledgeSubcategoryId;
 }
 
 /** The small record needed by article cards and client-side index filtering. */
 export type ArticlePreview = Pick<
   Article,
-  "slug" | "title" | "excerpt" | "category" | "visual"
+  | "slug"
+  | "title"
+  | "excerpt"
+  | "category"
+  | "visual"
+  | "knowledgeCategory"
+  | "knowledgeSubcategory"
 >;
 
 export interface Faq {

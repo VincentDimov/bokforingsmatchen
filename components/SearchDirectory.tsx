@@ -3,10 +3,12 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { AgencyCard } from "@/components/AgencyCard";
-import { cities, popularCities } from "@/data/cities";
+import { cities, getCityBySlug, popularCities } from "@/data/cities";
 import { filterAgencies } from "@/data/agencies";
 import { services } from "@/data/services";
 import type { AgencyFilters, ServiceId } from "@/data/types";
+import { useLanguage } from "@/components/LanguageProvider";
+import { localizeAgency, localizeCity, localizeService } from "@/data/localization";
 
 const serviceAliases: Record<string, ServiceId> = {
   bokforing: "bookkeeping",
@@ -50,8 +52,11 @@ function stateFromParams(params: URLSearchParams): DirectoryState {
 }
 
 const languages = ["Svenska", "English", "Arabiska", "Danska", "Finska", "Tyska", "Samiska"];
+const englishLanguages: Record<string, string> = { Svenska: "Swedish", English: "English", Arabiska: "Arabic", Danska: "Danish", Finska: "Finnish", Tyska: "German", Samiska: "Sami" };
+const normalizeSearch = (value: string) => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 export function SearchDirectory() {
+  const { locale, t } = useLanguage();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -63,13 +68,20 @@ export function SearchDirectory() {
   }, [searchParams]);
 
   const results = useMemo(() => {
-    const filtered = filterAgencies(filters);
+    const query = normalizeSearch(filters.query.trim());
+    const filtered = filterAgencies({ ...filters, query: "" }).filter((sourceAgency) => {
+      if (!query) return true;
+      const agency = localizeAgency(sourceAgency, locale);
+      const city = getCityBySlug(agency.city);
+      const serviceNames = services.filter((service) => agency.services.includes(service.id)).map((service) => localizeService(service, locale).name);
+      return normalizeSearch([agency.name, agency.tagline, agency.description, ...agency.specialties, ...serviceNames, city ? localizeCity(city, locale).name : ""].join(" ")).includes(query);
+    });
     return [...filtered].sort((a, b) => {
       if (sort === "price") return a.priceFrom - b.priceFrom;
       if (sort === "rating") return b.rating - a.rating;
       return Number(b.featured) - Number(a.featured) || b.rating - a.rating;
     });
-  }, [filters, sort]);
+  }, [filters, sort, locale]);
 
   const apply = (next: DirectoryState) => {
     setFilters(next);
@@ -91,75 +103,75 @@ export function SearchDirectory() {
 
   return (
     <div className="directory-layout">
-      <aside className="filter-card" aria-label="Filtrera byråer">
-        <h2>Filtrera resultat</h2>
+      <aside className="filter-card" aria-label={t("Filtrera byråer", "Filter agencies")}>
+        <h2>{t("Filtrera resultat", "Filter results")}</h2>
         <div className="filter-group">
-          <label htmlFor="agency-search">Sök byrå eller inriktning</label>
+          <label htmlFor="agency-search">{t("Sök byrå eller inriktning", "Search for an agency or specialty")}</label>
           <input
             id="agency-search"
             type="search"
             value={filters.query}
             onChange={(event) => setFilter("query", event.target.value)}
-            placeholder="Exempel: e-handel"
+            placeholder={t("Exempel: e-handel", "Example: e-commerce")}
           />
         </div>
         <div className="filter-group">
-          <label htmlFor="city-filter">Ort</label>
+          <label htmlFor="city-filter">{t("Ort", "City")}</label>
           <select id="city-filter" value={filters.city} onChange={(event) => setFilter("city", event.target.value as DirectoryState["city"])}>
-            <option value="">Alla orter</option>
-            {cities.map((city) => <option key={city.slug} value={city.slug}>{city.name}</option>)}
+            <option value="">{t("Alla orter", "All cities")}</option>
+            {cities.map((city) => <option key={city.slug} value={city.slug}>{localizeCity(city, locale).name}</option>)}
           </select>
         </div>
         <div className="filter-group">
-          <label htmlFor="service-filter">Tjänst</label>
+          <label htmlFor="service-filter">{t("Tjänst", "Service")}</label>
           <select id="service-filter" value={filters.service} onChange={(event) => setFilter("service", event.target.value as DirectoryState["service"])}>
-            <option value="">Alla tjänster</option>
-            {services.map((service) => <option key={service.id} value={service.id}>{service.name}</option>)}
+            <option value="">{t("Alla tjänster", "All services")}</option>
+            {services.map((service) => <option key={service.id} value={service.id}>{localizeService(service, locale).name}</option>)}
           </select>
         </div>
         <div className="filter-group">
-          <label htmlFor="language-filter">Språk</label>
+          <label htmlFor="language-filter">{t("Språk", "Language")}</label>
           <select id="language-filter" value={filters.language} onChange={(event) => setFilter("language", event.target.value)}>
-            <option value="">Alla språk</option>
-            {languages.map((language) => <option key={language} value={language}>{language}</option>)}
+            <option value="">{t("Alla språk", "All languages")}</option>
+            {languages.map((language) => <option key={language} value={language}>{locale === "en" ? englishLanguages[language] : language}</option>)}
           </select>
         </div>
         <div className="filter-group">
-          <span className="field-label">Kvalitet och pris</span>
-          <label className="checkbox-label"><input type="checkbox" checked={filters.verifiedOnly} onChange={(event) => setFilter("verifiedOnly", event.target.checked)} />Verifierade byråer</label>
-          <label className="checkbox-label"><input type="checkbox" checked={filters.certifiedOnly} onChange={(event) => setFilter("certifiedOnly", event.target.checked)} />Auktoriserade byråer</label>
-          <label className="checkbox-label"><input type="checkbox" checked={filters.fixedPriceOnly} onChange={(event) => setFilter("fixedPriceOnly", event.target.checked)} />Erbjuder fast pris</label>
+          <span className="field-label">{t("Kvalitet och pris", "Quality and pricing")}</span>
+          <label className="checkbox-label"><input type="checkbox" checked={filters.verifiedOnly} onChange={(event) => setFilter("verifiedOnly", event.target.checked)} />{t("Verifierade byråer", "Verified agencies")}</label>
+          <label className="checkbox-label"><input type="checkbox" checked={filters.certifiedOnly} onChange={(event) => setFilter("certifiedOnly", event.target.checked)} />{t("Auktoriserade byråer", "Certified agencies")}</label>
+          <label className="checkbox-label"><input type="checkbox" checked={filters.fixedPriceOnly} onChange={(event) => setFilter("fixedPriceOnly", event.target.checked)} />{t("Erbjuder fast pris", "Offers fixed pricing")}</label>
         </div>
-        <button type="button" onClick={() => apply(cleanState)}>Rensa alla filter</button>
+        <button type="button" onClick={() => apply(cleanState)}>{t("Rensa alla filter", "Clear all filters")}</button>
       </aside>
       <div>
         <div className="directory-results-header">
           <div>
-            <h2>Redovisningsbyråer för dig</h2>
-            <p aria-live="polite">{results.length} {results.length === 1 ? "byrå hittad" : "byråer hittade"}</p>
+            <h2>{t("Redovisningsbyråer för dig", "Accounting agencies for you")}</h2>
+            <p aria-live="polite">{results.length} {results.length === 1 ? t("byrå hittad", "agency found") : t("byråer hittade", "agencies found")}</p>
           </div>
           <label>
-            <span className="visually-hidden">Sortera resultat</span>
+            <span className="visually-hidden">{t("Sortera resultat", "Sort results")}</span>
             <select className="sort-select" value={sort} onChange={(event) => setSort(event.target.value)}>
-              <option value="recommended">Rekommenderade först</option>
-              <option value="rating">Högst betyg först</option>
-              <option value="price">Lägst pris först</option>
+              <option value="recommended">{t("Rekommenderade först", "Recommended first")}</option>
+              <option value="rating">{t("Högst betyg först", "Highest rated first")}</option>
+              <option value="price">{t("Lägst pris först", "Lowest price first")}</option>
             </select>
           </label>
         </div>
         <div className="directory-results">
           {results.length > 0 ? results.map((agency) => <AgencyCard key={agency.id} agency={agency} />) : (
             <div className="empty-state">
-              <h3>Inga träffar ännu</h3>
-              <p>Prova att ta bort ett filter eller sök på en annan ort eller tjänst.</p>
+              <h3>{t("Inga träffar ännu", "No matches yet")}</h3>
+              <p>{t("Prova att ta bort ett filter eller sök på en annan ort eller tjänst.", "Try removing a filter or searching for a different city or service.")}</p>
             </div>
           )}
         </div>
         <div className="popular-cities">
-          <h3>Populära städer</h3>
+          <h3>{t("Populära städer", "Popular cities")}</h3>
           <div className="city-pills">
             {popularCities.map((city) => (
-              <button type="button" key={city.slug} onClick={() => apply({ ...filters, city: city.slug })}>{city.name}</button>
+              <button type="button" key={city.slug} onClick={() => apply({ ...filters, city: city.slug })}>{localizeCity(city, locale).name}</button>
             ))}
           </div>
         </div>

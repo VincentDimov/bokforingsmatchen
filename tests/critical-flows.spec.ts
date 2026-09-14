@@ -72,6 +72,25 @@ test.describe("critical user flows", () => {
     await guide.click();
     await expect(page.getByRole("heading", { name: /Momsrapport.*praktisk guide/ })).toBeVisible();
   });
+
+  test("knowledge bank side menu filters a category and subcategory", async ({ page }) => {
+    await page.goto("/kunskapsbanken");
+    const categoryNav = page.getByRole("navigation", {
+      name: "Kunskapsbankens kategorier",
+    });
+    await categoryNav.getByRole("button", { name: /Ekonomistyrning/ }).click();
+    await expect(
+      categoryNav.getByRole("button", { name: /Budget & uppföljning/ }),
+    ).toBeVisible();
+    await categoryNav
+      .getByRole("button", { name: /Budget & uppföljning/ })
+      .click();
+    await expect(page.getByRole("status")).toContainText(
+      "Ekonomistyrning / Budget & uppföljning",
+    );
+    await page.getByRole("button", { name: "Rensa filter" }).click();
+    await expect(page.getByRole("status")).toContainText("Alla ämnen");
+  });
 });
 
 test("mobile navigation opens and navigates", async ({ page }) => {
@@ -81,4 +100,85 @@ test("mobile navigation opens and navigates", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Mobilmeny" })).toBeVisible();
   await page.getByRole("navigation", { name: "Mobilmeny" }).getByRole("link", { name: "Kunskapsbanken" }).click();
   await expect(page.getByRole("heading", { name: /Gör ekonomin lite lättare/ })).toBeVisible();
+});
+
+test("language selector switches the whole site and persists the choice", async ({ page, context }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Välj språk" }).click();
+  await page
+    .getByRole("group", { name: "Språk" })
+    .getByRole("button", { name: "English" })
+    .click();
+
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(
+    page.getByRole("heading", { name: "Find an accounting firm that fits your business." }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "Get a free quote" }).first()).toBeVisible();
+
+  const languageCookie = (await context.cookies()).find(
+    (cookie) => cookie.name === "bokforingsmatchen-language",
+  );
+  expect(languageCookie?.value).toBe("en");
+
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(
+    page.getByRole("heading", { name: "Find an accounting firm that fits your business." }),
+  ).toBeVisible();
+
+  await page.locator(".site-footer").getByRole("link", { name: "Knowledge bank" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Make business finances easier to understand" }),
+  ).toBeVisible();
+  await page.getByRole("searchbox", { name: "Search the guides" }).fill("VAT return");
+  const englishGuide = page.getByRole("heading", {
+    name: /^VAT return .*practical guide$/i,
+  }).first();
+  await expect(englishGuide).toBeVisible();
+  await englishGuide.click();
+  await expect(page.getByText("Good to remember").first()).toBeVisible();
+
+  await page.getByRole("button", { name: "Choose language" }).click();
+  await page
+    .getByRole("group", { name: "Language" })
+    .getByRole("button", { name: "Svenska" })
+    .click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "sv");
+  await expect(page.getByText("Bra att komma ihåg").first()).toBeVisible();
+});
+
+test("language can change mid-form without losing the current step", async ({ page }) => {
+  await page.goto("/fa-offert");
+  await page.getByLabel("Löpande bokföring").check();
+  await page.getByRole("button", { name: "Nästa steg" }).click();
+  await expect(page.getByRole("heading", { name: "Berätta om företaget" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Välj språk" }).click();
+  await page.getByRole("button", { name: "English" }).click();
+
+  await expect(page.getByRole("heading", { name: "Tell us about your company" })).toBeVisible();
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect(page.getByLabel("Ongoing bookkeeping")).toBeChecked();
+});
+
+test("header menus close when pressing elsewhere on the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+
+  await page.getByRole("button", { name: "För byråer" }).click();
+  await expect(page.locator(".firm-popover")).toBeVisible();
+  await page.locator("main h1").click();
+  await expect(page.locator(".firm-popover")).toBeHidden();
+
+  await page.getByRole("button", { name: "Välj språk" }).click();
+  await expect(page.getByRole("group", { name: "Språk" })).toBeVisible();
+  await page.locator("main h1").click();
+  await expect(page.getByRole("group", { name: "Språk" })).toBeHidden();
+
+  await page.setViewportSize({ width: 375, height: 760 });
+  await page.getByRole("button", { name: "Öppna meny" }).click();
+  await expect(page.getByRole("navigation", { name: "Mobilmeny" })).toBeVisible();
+  await page.mouse.click(16, 740);
+  await expect(page.getByRole("navigation", { name: "Mobilmeny" })).toBeHidden();
 });

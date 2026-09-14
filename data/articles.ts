@@ -1,5 +1,11 @@
 import type { Article, ArticleCategory, ArticlePreview } from "./types";
-import { catalogArticles } from "./knowledge-topic-catalog";
+import type { Locale } from "@/lib/i18n";
+import { articleTranslationsEn } from "./articles.en";
+import {
+  catalogArticles,
+  getCatalogArticles,
+} from "./knowledge-topic-catalog";
+import { withKnowledgeTaxonomy } from "./knowledge-taxonomy";
 
 /**
  * Independently written practical guides. The topic coverage is deliberately
@@ -1014,7 +1020,7 @@ const practicalGuideArticles: Article[] = [
 ];
 
 /** Original editorial seed content for the local knowledge-bank routes. */
-export const articles: Article[] = [
+const editorialArticleRecords: Article[] = [
   {
     slug: "enkel-manadsrutin-for-bokforing",
     title: "En enkel månadsrutin för bokföring i småföretaget",
@@ -1337,39 +1343,101 @@ export const articles: Article[] = [
       "Praktiska tips för att skapa enkla ekonomirutiner när du startar företag.",
   },
   ...practicalGuideArticles,
+];
+
+const articleRecords: Article[] = [
+  ...editorialArticleRecords,
   ...catalogArticles,
 ];
 
-export const featuredArticles = articles.filter((article) => article.featured);
+export const articles: Article[] = articleRecords.map(withKnowledgeTaxonomy);
 
-export const latestArticles = [...articles].sort(
-  (first, second) =>
-    new Date(second.publishedAt).getTime() - new Date(first.publishedAt).getTime() ||
-    first.title.localeCompare(second.title, "sv-SE"),
+const englishEditorialArticles: Article[] = editorialArticleRecords.map(
+  (article) => {
+    const translation = articleTranslationsEn[article.slug];
+
+    if (!translation) return article;
+
+    return {
+      ...article,
+      ...translation,
+      visual: {
+        ...article.visual,
+        ...translation.visual,
+      },
+    };
+  },
 );
 
-export const latestArticlePreviews: ArticlePreview[] = latestArticles.map(
-  ({ slug, title, excerpt, category, visual }) => ({
+const englishArticles: Article[] = [
+  ...englishEditorialArticles,
+  ...getCatalogArticles("en"),
+].map(withKnowledgeTaxonomy);
+
+export const getArticles = (locale: Locale = "sv"): Article[] =>
+  locale === "en" ? englishArticles : articles;
+
+export const featuredArticles = articles.filter((article) => article.featured);
+
+const sortArticles = (records: Article[], locale: Locale): Article[] =>
+  [...records].sort(
+    (first, second) =>
+      new Date(second.publishedAt).getTime() -
+        new Date(first.publishedAt).getTime() ||
+      first.title.localeCompare(second.title, locale === "en" ? "en-GB" : "sv-SE"),
+  );
+
+export const latestArticles = sortArticles(articles, "sv");
+
+const toArticlePreview = ({
+  slug,
+  title,
+  excerpt,
+  category,
+  visual,
+  knowledgeCategory,
+  knowledgeSubcategory,
+}: Article): ArticlePreview => ({
     slug,
     title,
     excerpt,
     category,
     visual,
-  }),
-);
+    knowledgeCategory,
+    knowledgeSubcategory,
+});
 
-export const getArticleBySlug = (slug: string): Article | undefined =>
-  articles.find((article) => article.slug === slug.toLowerCase());
+export const latestArticlePreviews: ArticlePreview[] =
+  latestArticles.map(toArticlePreview);
 
-export const getArticlesByCategory = (category: ArticleCategory): Article[] =>
-  articles.filter((article) => article.category === category);
+export const getLatestArticlePreviews = (
+  locale: Locale = "sv",
+): ArticlePreview[] =>
+  sortArticles(getArticles(locale), locale).map(toArticlePreview);
 
-export const getRelatedArticles = (article: Article, limit = 3): Article[] => {
-  const sameCategory = articles.filter(
+export const getArticleBySlug = (
+  slug: string,
+  locale: Locale = "sv",
+): Article | undefined =>
+  getArticles(locale).find((article) => article.slug === slug.toLowerCase());
+
+export const getArticlesByCategory = (
+  category: ArticleCategory,
+  locale: Locale = "sv",
+): Article[] =>
+  getArticles(locale).filter((article) => article.category === category);
+
+export const getRelatedArticles = (
+  article: Article,
+  limit = 3,
+  locale: Locale = "sv",
+): Article[] => {
+  const localizedArticles = getArticles(locale);
+  const sameCategory = localizedArticles.filter(
     (candidate) =>
       candidate.slug !== article.slug && candidate.category === article.category,
   );
-  const otherArticles = articles.filter(
+  const otherArticles = localizedArticles.filter(
     (candidate) =>
       candidate.slug !== article.slug && candidate.category !== article.category,
   );

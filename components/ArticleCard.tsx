@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import type { ArticlePreview } from "@/data/types";
+import { useLanguage } from "@/components/LanguageProvider";
+import { localizeArticleCategory } from "@/data/localization";
 
 const tones: Record<ArticlePreview["visual"]["tone"], string> = {
   mint: "linear-gradient(135deg, #c5eadb, #e8f8f0 48%, #d3e9f5)",
@@ -10,14 +14,15 @@ const tones: Record<ArticlePreview["visual"]["tone"], string> = {
 };
 
 export function ArticleCard({ article }: { article: ArticlePreview }) {
+  const { locale, t } = useLanguage();
   return (
     <Link href={`/kunskapsbanken/${article.slug}`} className="article-card">
       <div className="article-image" style={{ background: tones[article.visual.tone] }} aria-label={article.visual.alt} role="img" />
       <div className="article-card-body">
-        <span className="article-category">{article.category}</span>
+        <span className="article-category">{localizeArticleCategory(article.category, locale)}</span>
         <h2>{article.title}</h2>
         <p>{article.excerpt}</p>
-        <span className="text-link">Läs artikeln →</span>
+        <span className="text-link">{t("Läs artikeln", "Read article")} →</span>
       </div>
     </Link>
   );
