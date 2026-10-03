@@ -63,33 +63,20 @@ test.describe("critical user flows", () => {
     await expect(question).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("knowledge bank finds a catalogued bookkeeping topic", async ({ page }) => {
+  test("knowledge bank filters categories and opens an imported article", async ({ page }) => {
     await page.goto("/kunskapsbanken");
-    await expect(page.getByText(/786 kartlagda ämnesguider/)).toBeVisible();
-    await page.getByRole("searchbox", { name: "Sök bland guiderna" }).fill("momsrapport");
-    const guide = page.getByRole("heading", { name: /Momsrapport.*praktisk guide/ });
-    await expect(guide).toBeVisible();
-    await guide.click();
-    await expect(page.getByRole("heading", { name: /Momsrapport.*praktisk guide/ })).toBeVisible();
-  });
-
-  test("knowledge bank side menu filters a category and subcategory", async ({ page }) => {
-    await page.goto("/kunskapsbanken");
-    const categoryNav = page.getByRole("navigation", {
-      name: "Kunskapsbankens kategorier",
-    });
-    await categoryNav.getByRole("button", { name: /Ekonomistyrning/ }).click();
-    await expect(
-      categoryNav.getByRole("button", { name: /Budget & uppföljning/ }),
-    ).toBeVisible();
-    await categoryNav
-      .getByRole("button", { name: /Budget & uppföljning/ })
-      .click();
-    await expect(page.getByRole("status")).toContainText(
-      "Ekonomistyrning / Budget & uppföljning",
-    );
-    await page.getByRole("button", { name: "Rensa filter" }).click();
-    await expect(page.getByRole("status")).toContainText("Alla ämnen");
+    await expect(page.getByRole("heading", { name: "Artiklar för företagets ekonomi" })).toBeVisible();
+    await expect(page.getByText("881 artiklar", { exact: true })).toBeVisible();
+    const categories = page.getByRole("navigation", { name: "Kunskapsbankens kategorier" });
+    await categories.getByRole("button", { name: /Bokföring/ }).click();
+    await categories.getByRole("button", { name: /Moms & skatt/ }).click();
+    await expect(page.getByRole("status")).toContainText("Bokföring / Moms & skatt");
+    await page.getByRole("searchbox", { name: "Sök bland artiklarna" }).fill("momsrapport");
+    const article = page.getByRole("heading", { name: /Bokföra momsrapport/ });
+    await expect(article).toBeVisible();
+    await article.getByRole("link").click();
+    await expect(page.getByRole("heading", { name: /Bokföra momsrapport/ })).toBeVisible();
+    await expect(page.locator(".article-table").first()).toBeVisible();
   });
 });
 
@@ -99,7 +86,7 @@ test("mobile navigation opens and navigates", async ({ page }) => {
   await page.getByRole("button", { name: "Öppna meny" }).click();
   await expect(page.getByRole("navigation", { name: "Mobilmeny" })).toBeVisible();
   await page.getByRole("navigation", { name: "Mobilmeny" }).getByRole("link", { name: "Kunskapsbanken" }).click();
-  await expect(page.getByRole("heading", { name: /Gör ekonomin lite lättare/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Artiklar för företagets ekonomi" })).toBeVisible();
 });
 
 test("language selector switches the whole site and persists the choice", async ({ page, context }) => {
@@ -128,16 +115,16 @@ test("language selector switches the whole site and persists the choice", async 
   ).toBeVisible();
 
   await page.locator(".site-footer").getByRole("link", { name: "Knowledge bank" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Make business finances easier to understand" }),
-  ).toBeVisible();
-  await page.getByRole("searchbox", { name: "Search the guides" }).fill("VAT return");
-  const englishGuide = page.getByRole("heading", {
-    name: /^VAT return .*practical guide$/i,
-  }).first();
-  await expect(englishGuide).toBeVisible();
-  await englishGuide.click();
-  await expect(page.getByText("Good to remember").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Articles about business finances" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Categories" })).toBeVisible();
+  await page.getByRole("searchbox", { name: "Search articles" }).fill("VAT report");
+  const englishTitle = "Book VAT report, VAT liability and VAT receivable (example accounting)";
+  const englishArticle = page.getByRole("heading", { name: englishTitle, exact: true });
+  await expect(englishArticle).toBeVisible();
+  await englishArticle.getByRole("link").click();
+  await expect(page.getByRole("heading", { name: englishTitle, exact: true })).toBeVisible();
+  await expect(page.locator(".article-table").first().getByRole("columnheader", { name: "Account" })).toBeVisible();
+  await expect(page.locator(".article-content")).toContainText("Classification");
 
   await page.getByRole("button", { name: "Choose language" }).click();
   await page
@@ -145,7 +132,8 @@ test("language selector switches the whole site and persists the choice", async 
     .getByRole("button", { name: "Svenska" })
     .click();
   await expect(page.locator("html")).toHaveAttribute("lang", "sv");
-  await expect(page.getByText("Bra att komma ihåg").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Bokföra momsrapport/ })).toBeVisible();
+  await expect(page.locator(".article-table").first().getByRole("columnheader", { name: "Konto" })).toBeVisible();
 });
 
 test("language can change mid-form without losing the current step", async ({ page }) => {
@@ -166,6 +154,11 @@ test("header menus close when pressing elsewhere on the page", async ({ page }) 
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
 
+  await page.getByRole("button", { name: "Verktyg" }).click();
+  await expect(page.locator(".tools-popover")).toBeVisible();
+  await page.locator("main h1").click();
+  await expect(page.locator(".tools-popover")).toBeHidden();
+
   await page.getByRole("button", { name: "För byråer" }).click();
   await expect(page.locator(".firm-popover")).toBeVisible();
   await page.locator("main h1").click();
@@ -181,4 +174,26 @@ test("header menus close when pressing elsewhere on the page", async ({ page }) 
   await expect(page.getByRole("navigation", { name: "Mobilmeny" })).toBeVisible();
   await page.mouse.click(16, 740);
   await expect(page.getByRole("navigation", { name: "Mobilmeny" })).toBeHidden();
+});
+
+test("business tools calculate and switch to English", async ({ page }) => {
+  await page.goto("/verktyg/momskalkylator");
+  await expect(page.getByRole("heading", { name: "Räkna ut moms" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Så fungerar momsen i ditt företag" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Specialregler du bör känna till" })).toBeVisible();
+  await page.locator("#vat-amount").fill("1000");
+  await expect(page.locator(".tool-result-card").first()).toContainText("1 250 kr");
+
+  await page.goto("/verktyg/milersattning-kalkylator");
+  await page.locator("#mileage-distance").fill("100");
+  await expect(page.locator(".tool-summary")).toContainText("2 500 kr");
+
+  await page.goto("/verktyg/utdelning");
+  await expect(page.locator(".tool-summary")).toContainText("322 400 kr");
+  await expect(page.locator(".tool-summary")).toContainText("257 920 kr");
+
+  await page.getByRole("button", { name: "Välj språk" }).click();
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.getByRole("heading", { name: "Dividend allowance", exact: true })).toBeVisible();
+  await expect(page.locator(".tool-summary").getByText("Possible dividends", { exact: true })).toBeVisible();
 });

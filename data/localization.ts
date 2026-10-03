@@ -1,5 +1,5 @@
 import type { Locale } from "@/lib/i18n";
-import type { Agency, ArticleCategory, City, Faq, Service } from "./types";
+import type { Agency, City, Faq, Service } from "./types";
 
 const serviceCopy: Record<Service["id"], Pick<Service, "name" | "shortName" | "description" | "priceHint">> = {
   bookkeeping: {
@@ -205,16 +205,4 @@ const faqCopy: Record<string, Pick<Faq, "question" | "answer">> = {
 
 export function localizeFaq(faq: Faq, locale: Locale): Faq {
   return locale === "en" && faqCopy[faq.id] ? { ...faq, ...faqCopy[faq.id] } : faq;
-}
-
-const categoryCopy: Record<ArticleCategory, string> = {
-  Bokföring: "Bookkeeping",
-  "Skatt & moms": "Tax & VAT",
-  Lön: "Payroll",
-  Företagande: "Running a business",
-  Redovisningstips: "Accounting tips",
-};
-
-export function localizeArticleCategory(category: ArticleCategory, locale: Locale): string {
-  return locale === "en" ? categoryCopy[category] : category;
 }

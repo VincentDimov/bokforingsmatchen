@@ -29,56 +29,7 @@ export type CitySlug =
   | "umea"
   | "gavle";
 
-export type ArticleCategory =
-  | "Bokföring"
-  | "Skatt & moms"
-  | "Lön"
-  | "Företagande"
-  | "Redovisningstips";
-
 export type FaqCategory = "general" | "pricing" | "quote" | "city";
-
-/** High-level navigation groups used by the knowledge-bank side menu. */
-export type KnowledgeCategoryId =
-  | "bookkeeping"
-  | "tax"
-  | "payroll"
-  | "management"
-  | "standards"
-  | "business";
-
-export type KnowledgeSubcategoryId =
-  | "bookkeeping-records"
-  | "bookkeeping-purchases"
-  | "bookkeeping-sales"
-  | "bookkeeping-assets"
-  | "bookkeeping-finance"
-  | "bookkeeping-closing"
-  | "tax-vat"
-  | "tax-declaration"
-  | "tax-deductions"
-  | "payroll-payroll"
-  | "payroll-benefits"
-  | "payroll-expenses"
-  | "management-planning"
-  | "management-calculation"
-  | "management-performance"
-  | "management-quality"
-  | "standards-law"
-  | "standards-k1-k2"
-  | "standards-k3"
-  | "standards-reporting"
-  | "business-start"
-  | "business-systems"
-  | "business-advice";
-
-/** The broad section a topic came from in the local knowledge-bank catalog. */
-export type KnowledgeSourceSection =
-  | "bokforing"
-  | "deklaration"
-  | "ekonomistyrning"
-  | "redovisningsnormer"
-  | "blogg";
 
 export interface Service {
   id: ServiceId;
@@ -136,52 +87,6 @@ export interface Agency {
   priceFrom: number;
   responseTime: string;
 }
-
-export type ArticleBlock =
-  | { type: "paragraph"; text: string }
-  | { type: "heading"; level: 2 | 3; text: string }
-  | { type: "list"; items: string[] }
-  | { type: "callout"; title: string; text: string };
-
-export interface ArticleVisual {
-  /** A CSS-friendly local placeholder, so no remote or copied image is needed. */
-  tone: "mint" | "violet" | "amber" | "sky" | "rose";
-  label: string;
-  alt: string;
-}
-
-export interface Article {
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: ArticleCategory;
-  publishedAt: string;
-  readingTime: number;
-  author: string;
-  /** Kept null until a locally licensed image is supplied; render `visual` then. */
-  image: string | null;
-  visual: ArticleVisual;
-  content: ArticleBlock[];
-  seoTitle: string;
-  seoDescription: string;
-  featured?: boolean;
-  /** Internal navigation metadata; not source-publisher content. */
-  sourceSection?: KnowledgeSourceSection;
-  knowledgeCategory?: KnowledgeCategoryId;
-  knowledgeSubcategory?: KnowledgeSubcategoryId;
-}
-
-/** The small record needed by article cards and client-side index filtering. */
-export type ArticlePreview = Pick<
-  Article,
-  | "slug"
-  | "title"
-  | "excerpt"
-  | "category"
-  | "visual"
-  | "knowledgeCategory"
-  | "knowledgeSubcategory"
->;
 
 export interface Faq {
   id: string;

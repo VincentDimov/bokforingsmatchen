@@ -1,0 +1,741 @@
+﻿{
+    "generatedAt":  "2026-10-03T17:06:53.9578860+02:00",
+    "sourceArticles":  122,
+    "enrichments":  27,
+    "additions":  95,
+    "applied":  true,
+    "items":  [
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Arbetsgivar­deklaration",
+                      "slug":  "skattedeklaration-arbetsgivare",
+                      "addedBlocks":  42
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Årsstämma och fastställelseintyg",
+                      "slug":  "arsstamma-och-faststallelseintyg",
+                      "addedBlocks":  16
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Deadline för årsredovisning",
+                      "slug":  "deadline-for-arsredovisning",
+                      "addedBlocks":  20
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Förseningsavgift och tvångslikvidation",
+                      "slug":  "forseningsavgift-och-tvangslikvidation",
+                      "addedBlocks":  12
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Första årsredovisningen för ett nystartat aktiebolag",
+                      "slug":  "forsta-arsredovisningen-for-ett-nystartat-aktiebolag",
+                      "addedBlocks":  13
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Årsredovisning för aktiebolag, den kompletta guiden",
+                      "slug":  "arsredovisning-for-aktiebolag-den-kompletta-guiden",
+                      "addedBlocks":  19
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Vad en K2-årsredovisning ska innehålla",
+                      "slug":  "vad-en-k2-arsredovisning-ska-innehalla",
+                      "addedBlocks":  15
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Digital inlämning och iXBRL, så fungerar det",
+                      "slug":  "digital-inlamning-och-ixbrl-sa-fungerar-det",
+                      "addedBlocks":  13
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Årsredovisning för holdingbolag och koncern",
+                      "slug":  "arsredovisning-for-holdingbolag-och-koncern",
+                      "addedBlocks":  16
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Kontroll­balansräkning och förbrukat eget kapital",
+                      "slug":  "kontrollbalansrakning-och-forbrukat-eget-kapital",
+                      "addedBlocks":  14
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Årsredovisnings­mall (K2), och ett smartare alternativ",
+                      "slug":  "arsredovisningsmall-k2-och-ett-smartare-alternativ",
+                      "addedBlocks":  18
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Noter i K2, vilka behöver just ditt bolag?",
+                      "slug":  "noter-i-k2-vilka-behover-just-ditt-bolag",
+                      "addedBlocks":  24
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Göra årsredovisningen själv eller anlita en byrå?",
+                      "slug":  "gora-arsredovisningen-sjalv-eller-anlita-en-byra",
+                      "addedBlocks":  17
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Vanliga fel som ger komplettering",
+                      "slug":  "vanliga-fel-som-ger-komplettering",
+                      "addedBlocks":  17
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Årsredovisning för vilande aktiebolag",
+                      "slug":  "arsredovisning-for-vilande-aktiebolag",
+                      "addedBlocks":  12
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Avdrag för arbetskläder",
+                      "slug":  "avdrag-for-arbetsklader",
+                      "addedBlocks":  63
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Avdrag för hemmakontor",
+                      "slug":  "avdrag-for-hemmakontor",
+                      "addedBlocks":  73
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Avdrag för julbord",
+                      "slug":  "avdrag-for-julbord",
+                      "addedBlocks":  67
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra aktieägartillskott ovillkorat",
+                      "slug":  "bokfora-aktieagartillskott-ovillkorat",
+                      "addedBlocks":  40
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra aktieägartillskott villkorat",
+                      "slug":  "bokfora-aktieagartillskott-villkorat",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra aktiekapital",
+                      "slug":  "bokfora-aktiekapital",
+                      "addedBlocks":  36
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra apportemission",
+                      "slug":  "bokfora-apportemission",
+                      "addedBlocks":  32
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra arbetsgivaravgift",
+                      "slug":  "bokfora-arbetsgivaravgift",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra årets resultat",
+                      "slug":  "arets-resultat",
+                      "addedBlocks":  38
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra avsättningar",
+                      "slug":  "bokfora-avsattningar",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra avskrivningar",
+                      "slug":  "avskrivningar",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra banklån",
+                      "slug":  "bokfora-banklan",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra böcker och kurser",
+                      "slug":  "bokfora-bocker-och-kurser",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra bokslut",
+                      "slug":  "bokfora-bokslut",
+                      "addedBlocks":  40
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra dator och IT-utrustning",
+                      "slug":  "bokfora-dator-och-it-utrustning",
+                      "addedBlocks":  34
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra eget uttag",
+                      "slug":  "eget-uttag",
+                      "addedBlocks":  38
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra el och bredband",
+                      "slug":  "bokfora-el-och-bredband",
+                      "addedBlocks":  30
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra export och momsfri försäljning",
+                      "slug":  "tjansteforsaljning-export",
+                      "addedBlocks":  38
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra faktura till kund",
+                      "slug":  "bokfora-faktura-till-kund",
+                      "addedBlocks":  46
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra förmånsbil",
+                      "slug":  "bokfora-formansbil",
+                      "addedBlocks":  36
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra försäkringar",
+                      "slug":  "bokfora-forsakringar",
+                      "addedBlocks":  32
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra förutbetalda intäkter",
+                      "slug":  "forutbetalda-intakter",
+                      "addedBlocks":  34
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra friskvårdsbidrag",
+                      "slug":  "bokfora-friskvardsbidrag",
+                      "addedBlocks":  73
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra hemsida och domännamn",
+                      "slug":  "bokfora-hemsida-och-domannamn",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra holdingbolag",
+                      "slug":  "bokfora-holdingbolag",
+                      "addedBlocks":  37
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra hotell och resor",
+                      "slug":  "bokfora-hotell-och-resor",
+                      "addedBlocks":  43
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra hyra",
+                      "slug":  "bokfora-hyra",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra immateriella tillgångar",
+                      "slug":  "bokfora-immateriella-tillgangar",
+                      "addedBlocks":  39
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra inkasso och påminnelseavgifter",
+                      "slug":  "bokfora-inkasso-och-paminnelseavgifter",
+                      "addedBlocks":  37
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra intern fakturering",
+                      "slug":  "bokfora-intern-fakturering",
+                      "addedBlocks":  34
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra inventarier",
+                      "slug":  "bokfora-inventarier",
+                      "addedBlocks":  34
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra kassadifferens",
+                      "slug":  "bokfora-kassadifferens",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra koncernbidrag",
+                      "slug":  "koncernbidrag",
+                      "addedBlocks":  39
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra kontanter och kassa",
+                      "slug":  "bokfora-kontanter-och-kassa",
+                      "addedBlocks":  34
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra kontorsmaterial",
+                      "slug":  "kontorsmaterial",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra kortköp",
+                      "slug":  "bokfora-kortkop",
+                      "addedBlocks":  52
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra kreditfaktura",
+                      "slug":  "bokfora-kreditfaktura",
+                      "addedBlocks":  37
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra kundförlust",
+                      "slug":  "bokfora-kundforlust",
+                      "addedBlocks":  36
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra leasing",
+                      "slug":  "bokfora-leasing",
+                      "addedBlocks":  65
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra leasingbil",
+                      "slug":  "bokfora-leasingbil",
+                      "addedBlocks":  36
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra leverantörsfaktura",
+                      "slug":  "bokfora-leverantorsfaktura",
+                      "addedBlocks":  63
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra lön",
+                      "slug":  "bokfora-lon",
+                      "addedBlocks":  43
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra milersättning",
+                      "slug":  "milersattningar",
+                      "addedBlocks":  40
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra mobiltelefon och abonnemang",
+                      "slug":  "bokfora-mobiltelefon-och-abonnemang",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra moms",
+                      "slug":  "bokfora-moms",
+                      "addedBlocks":  41
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra momsfri omsättning",
+                      "slug":  "bokfora-momsfri-omsattning",
+                      "addedBlocks":  37
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra momsredovisning",
+                      "slug":  "momsredovisning",
+                      "addedBlocks":  40
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra nedskrivning",
+                      "slug":  "bokfora-nedskrivning",
+                      "addedBlocks":  34
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra nyemission",
+                      "slug":  "nyemission",
+                      "addedBlocks":  41
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra omvänd moms digitala tjänster",
+                      "slug":  "bokfora-omvand-moms-digitala-tjanster",
+                      "addedBlocks":  71
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra parkering",
+                      "slug":  "bokfora-parkering",
+                      "addedBlocks":  39
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra periodiseringsfond",
+                      "slug":  "bokfora-periodiseringsfond",
+                      "addedBlocks":  34
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra personalfest",
+                      "slug":  "personalfester",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra presentkort",
+                      "slug":  "presentkort",
+                      "addedBlocks":  59
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra rabatt",
+                      "slug":  "bokfora-rabatt",
+                      "addedBlocks":  58
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra ränteintäkter",
+                      "slug":  "ranteintakter",
+                      "addedBlocks":  31
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra räntor",
+                      "slug":  "bokfora-rantor",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra reklamgåva",
+                      "slug":  "reklamgavor-till-kunder",
+                      "addedBlocks":  32
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra representation",
+                      "slug":  "bokfora-representation",
+                      "addedBlocks":  43
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra reseersättning",
+                      "slug":  "bokfora-reseersattning",
+                      "addedBlocks":  39
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra revision och redovisning",
+                      "slug":  "bokfora-revision-och-redovisning",
+                      "addedBlocks":  32
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra ROT och RUT",
+                      "slug":  "bokfora-rot-och-rut",
+                      "addedBlocks":  77
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra semesterersättning",
+                      "slug":  "semesterlon-semesterersattning",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra sjuklön",
+                      "slug":  "sjuklon-sjukersattning",
+                      "addedBlocks":  34
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra sjukvård och hälsovård",
+                      "slug":  "sjukvard-halsovard",
+                      "addedBlocks":  34
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra skattekonto",
+                      "slug":  "skattekontot",
+                      "addedBlocks":  39
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra sponsring",
+                      "slug":  "bokfora-sponsring",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra styrelsearvode",
+                      "slug":  "bokfora-styrelsearvode",
+                      "addedBlocks":  31
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra Swish",
+                      "slug":  "bokfora-swish",
+                      "addedBlocks":  52
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra teckningsoptioner",
+                      "slug":  "emission-teckningsoptioner",
+                      "addedBlocks":  36
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra tjänstepension",
+                      "slug":  "bokfora-tjanstepension",
+                      "addedBlocks":  39
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra traktamente",
+                      "slug":  "traktamenten",
+                      "addedBlocks":  37
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra upplupna kostnader",
+                      "slug":  "upplupna-kostnader",
+                      "addedBlocks":  43
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra utdelning",
+                      "slug":  "bokfora-utdelning",
+                      "addedBlocks":  47
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra utlägg",
+                      "slug":  "eget-utlagg",
+                      "addedBlocks":  36
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokföra valutaomräkning",
+                      "slug":  "bokfora-valutaomrakning",
+                      "addedBlocks":  35
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Bokföra varulager",
+                      "slug":  "varulager",
+                      "addedBlocks":  37
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Debit och Kredit",
+                      "slug":  "debit-och-kredit",
+                      "addedBlocks":  65
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Julgåva till anställda",
+                      "slug":  "julgavor-till-anstallda",
+                      "addedBlocks":  49
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Beräkna utdelning",
+                      "slug":  "berakna-utdelning",
+                      "addedBlocks":  115
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "K2 eller K3",
+                      "slug":  "k2-eller-k3",
+                      "addedBlocks":  31
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Lön eller utdelning?",
+                      "slug":  "lon-eller-utdelning",
+                      "addedBlocks":  40
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Moms på mat",
+                      "slug":  "moms-pa-mat",
+                      "addedBlocks":  65
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Starta aktiebolag",
+                      "slug":  "starta-aktiebolag",
+                      "addedBlocks":  47
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Bokslut",
+                      "slug":  "bokslut",
+                      "addedBlocks":  55
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Brytpunkt för statlig skatt 2026",
+                      "slug":  "brytpunkt-for-statlig-skatt-2026",
+                      "addedBlocks":  7
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "F-skatt",
+                      "slug":  "f-skatt",
+                      "addedBlocks":  38
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Guider för aktiebolag",
+                      "slug":  "guider-for-aktiebolag",
+                      "addedBlocks":  46
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Guider för enskild firma",
+                      "slug":  "guider-for-enskild-firma",
+                      "addedBlocks":  46
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Hobby­verksamhet",
+                      "slug":  "hobbyverksamhet-ink",
+                      "addedBlocks":  36
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Kontant­metoden eller faktura­metoden",
+                      "slug":  "kontantmetoden-eller-fakturametoden",
+                      "addedBlocks":  54
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Löne­specifikation",
+                      "slug":  "lonespecifikation",
+                      "addedBlocks":  50
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Räkna ut milersättning",
+                      "slug":  "rakna-ut-milersattning",
+                      "addedBlocks":  38
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Räkna ut moms",
+                      "slug":  "rakna-ut-moms",
+                      "addedBlocks":  58
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Moms­registrerings­nummer",
+                      "slug":  "momsregistreringsnummer",
+                      "addedBlocks":  39
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Ny funktion: Importera bokföring till Lumion",
+                      "slug":  "ny-funktion-importera-bokforing-till-lumion",
+                      "addedBlocks":  10
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Skapa en faktura supersmidigt med Lumion",
+                      "slug":  "skapa-en-faktura-supersmidigt-med-lumion",
+                      "addedBlocks":  25
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Företagarordlista",
+                      "slug":  "foretagarordlista",
+                      "addedBlocks":  54
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Periodiserings­fond",
+                      "slug":  "periodiseringsfond",
+                      "addedBlocks":  41
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Prisbas­belopp 2026",
+                      "slug":  "prisbasbelopp-2026",
+                      "addedBlocks":  38
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Representation kan varaså här enkelt varje gång",
+                      "slug":  "representation-kan-varasa-har-enkelt-varje-gang",
+                      "addedBlocks":  47
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Reseavdrag",
+                      "slug":  "reseavdrag",
+                      "addedBlocks":  54
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Skatte­återbäring 2026",
+                      "slug":  "skatteaterbaring-2026",
+                      "addedBlocks":  45
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Skatter och avdrag",
+                      "slug":  "skatter-och-avdrag",
+                      "addedBlocks":  48
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Swish för företag",
+                      "slug":  "swish-for-foretag",
+                      "addedBlocks":  31
+                  },
+                  {
+                      "action":  "enrich",
+                      "sourceTitle":  "Täcknings­bidrag",
+                      "slug":  "totalt-tackningsbidrag",
+                      "addedBlocks":  38
+                  },
+                  {
+                      "action":  "add",
+                      "sourceTitle":  "Viktiga datum för företag 2026",
+                      "slug":  "viktiga-datum-for-foretag-2026",
+                      "addedBlocks":  45
+                  }
+              ]
+}

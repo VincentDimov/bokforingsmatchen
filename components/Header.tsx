@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "./LanguageProvider";
 import type { Locale } from "@/lib/i18n";
+import { businessTools } from "@/data/business-tools";
 
 const navigation = [
   { href: "/sok-byra", label: "Sök byrå", english: "Find an accountant" },
@@ -26,26 +27,33 @@ export function Header() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isFirmMenuOpen, setIsFirmMenuOpen] = useState(false);
+  const [isToolsMenuOpen, setIsToolsMenuOpen] = useState(false);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const firmMenu = useRef<HTMLDivElement>(null);
   const firmButton = useRef<HTMLButtonElement>(null);
+  const toolsMenu = useRef<HTMLDivElement>(null);
+  const toolsButton = useRef<HTMLButtonElement>(null);
   const languageMenu = useRef<HTMLDivElement>(null);
   const languageButton = useRef<HTMLButtonElement>(null);
   const mobileButton = useRef<HTMLButtonElement>(null);
   const closeAll = () => {
     setIsMenuOpen(false);
     setIsFirmMenuOpen(false);
+    setIsToolsMenuOpen(false);
     setIsLanguageOpen(false);
   };
 
   useEffect(() => {
-    if (!isMenuOpen && !isFirmMenuOpen && !isLanguageOpen) return;
+    if (!isMenuOpen && !isFirmMenuOpen && !isToolsMenuOpen && !isLanguageOpen) return;
 
     const outside = (event: PointerEvent) => {
       const target = event.target as Node;
       if (isFirmMenuOpen && !firmMenu.current?.contains(target)) {
         setIsFirmMenuOpen(false);
+      }
+      if (isToolsMenuOpen && !toolsMenu.current?.contains(target)) {
+        setIsToolsMenuOpen(false);
       }
       if (isLanguageOpen && !languageMenu.current?.contains(target)) {
         setIsLanguageOpen(false);
@@ -59,9 +67,11 @@ export function Header() {
       if (event.key === "Escape") {
         setIsMenuOpen(false);
         setIsFirmMenuOpen(false);
+        setIsToolsMenuOpen(false);
         setIsLanguageOpen(false);
 
         if (isLanguageOpen) languageButton.current?.focus();
+        else if (isToolsMenuOpen) toolsButton.current?.focus();
         else if (isFirmMenuOpen) firmButton.current?.focus();
         else mobileButton.current?.focus();
       }
@@ -73,7 +83,7 @@ export function Header() {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", escape);
     };
-  }, [isMenuOpen, isFirmMenuOpen, isLanguageOpen]);
+  }, [isMenuOpen, isFirmMenuOpen, isToolsMenuOpen, isLanguageOpen]);
 
   const chooseLanguage = (next: Locale) => {
     setLocale(next);
@@ -98,6 +108,15 @@ export function Header() {
                 {t(item.label, item.english)}
               </Link>
             ))}
+            <div className="firm-menu tools-menu" ref={toolsMenu}>
+              <button ref={toolsButton} type="button" className="nav-link nav-menu-button" aria-haspopup="true" aria-expanded={isToolsMenuOpen} onClick={() => { setIsToolsMenuOpen((open) => !open); setIsFirmMenuOpen(false); setIsLanguageOpen(false); setIsMenuOpen(false); }}>
+                {t("Verktyg", "Tools")} <span aria-hidden="true" className={isToolsMenuOpen ? "chevron open" : "chevron"}>⌄</span>
+              </button>
+              {isToolsMenuOpen && <div className="firm-popover tools-popover" aria-label={t("Verktyg", "Tools")}>
+                <Link className="tools-all-link" href="/verktyg" onClick={closeAll}>{t("Alla verktyg", "All tools")}</Link>
+                {businessTools.map((tool) => <Link href={`/verktyg/${tool.slug}`} onClick={closeAll} key={tool.slug}><strong>{t(tool.titleSv, tool.titleEn)}</strong><span>{t(tool.descriptionSv, tool.descriptionEn)}</span></Link>)}
+              </div>}
+            </div>
             <div className="firm-menu" ref={firmMenu}>
               <button
                 ref={firmButton}
@@ -107,6 +126,7 @@ export function Header() {
                 aria-expanded={isFirmMenuOpen}
                 onClick={() => {
                   setIsFirmMenuOpen((open) => !open);
+                  setIsToolsMenuOpen(false);
                   setIsLanguageOpen(false);
                   setIsMenuOpen(false);
                 }}
@@ -138,6 +158,7 @@ export function Header() {
               onClick={() => {
                 setIsLanguageOpen((open) => !open);
                 setIsFirmMenuOpen(false);
+                setIsToolsMenuOpen(false);
                 setIsMenuOpen(false);
               }}
             >
@@ -169,6 +190,7 @@ export function Header() {
             onClick={() => {
               setIsMenuOpen((open) => !open);
               setIsFirmMenuOpen(false);
+              setIsToolsMenuOpen(false);
               setIsLanguageOpen(false);
             }}
           >
@@ -182,6 +204,8 @@ export function Header() {
             {navigation.map((item) => (
               <Link key={item.href} href={item.href} className="mobile-nav-link" onClick={closeAll}>{t(item.label, item.english)}</Link>
             ))}
+            <p className="mobile-nav-section">{t("Verktyg", "Tools")}</p>
+            {businessTools.map((tool) => <Link key={tool.slug} href={`/verktyg/${tool.slug}`} className="mobile-nav-link mobile-tool-link" onClick={closeAll}>{t(tool.titleSv, tool.titleEn)}</Link>)}
             <Link href="/anslut-foretag" className="mobile-nav-link" onClick={closeAll}>{t("För byråer", "For accounting firms")}</Link>
             <Link href="/priser" className="mobile-nav-link" onClick={closeAll}>{t("Priser", "Pricing")}</Link>
             <Link href="/fa-offert" className="button button-primary mobile-quote" onClick={closeAll}>{t("Få gratis offert", "Get a free quote")}</Link>

@@ -2,28 +2,28 @@
 
 This local demo was mapped from the public route structure of Redovisningskollen before implementation. It uses independently written local content and fictional agency records; no source copy or company branding is used.
 
-| Route family | Discovered | Local coverage |
-| --- | ---: | --- |
-| Static public pages | 11 | All 11 routes implemented |
-| `/foretag/[slug]` | 150 | All source slugs resolve through a safe local demo fallback; 18 have fuller fictional demo profiles |
-| `/redovisningsbyra/[city]` | 11 | All 11 source cities resolve, plus four useful local city pages |
-| `/kunskapsbanken/[slug]` | 12 | All source article paths resolve through local guide templates |
-| Bokföringstips public article topics | 786 | All topics are available as original local guides in the knowledge bank |
+| Route family | Local coverage |
+| --- | --- |
+| Static public pages | All 11 routes implemented |
+| `/foretag/[slug]` | Reference profile slugs resolve through a safe local demo fallback; selected profiles have fuller fictional demo content |
+| `/redovisningsbyra/[city]` | Reference cities resolve alongside useful local city pages |
+| `/kunskapsbanken` | Searchable index for all 786 imported articles with category and subcategory navigation |
+| `/kunskapsbanken/[slug]` | Dynamic route for every imported article |
 
 ## Static routes
 
 ```text
 /
- /sok-byra
- /fa-offert
- /priskalkylator
- /kunskapsbanken
- /priser
- /anslut-foretag
- /for-manga-kunder
- /integritetspolicy
- /anvandningsvillkor
- /cookies
+/sok-byra
+/fa-offert
+/priskalkylator
+/kunskapsbanken
+/priser
+/anslut-foretag
+/for-manga-kunder
+/integritetspolicy
+/anvandningsvillkor
+/cookies
 ```
 
 ## Query state handled in-place
@@ -32,17 +32,6 @@ This local demo was mapped from the public route structure of Redovisningskollen
 - `/fa-offert?byra=<slug>` retains a preferred agency in the local lead draft.
 - `/anslut-foretag?plan=standard|premium|unspecified` selects the appropriate join flow state.
 
-## Knowledge-bank source coverage
+## Knowledge bank
 
-The public Bokföringstips sitemap contained 824 URLs and 786 article-topic URLs:
-
-| Section | Topics |
-| --- | ---: |
-| Bokföring | 396 |
-| Ekonomistyrning | 251 |
-| Redovisningsnormer | 116 |
-| Deklaration | 22 |
-| Blogg | 1 |
-
-Only public URL identifiers were used to build the local topic index. Every on-site title extension, summary, article block, and visual is original local work.
-
+The knowledge bank contains all 786 articles from the local `Bokforingstips_omskrivna_artiklar.docx` file. The importer preserves headings, paragraphs, lists, 1,492 tables and two embedded images in document order while omitting all 786 source URL paragraphs. Every article route is included in the sitemap. Categories, subcategories, article titles, paragraphs, lists and table text are available in Swedish and English. Both languages share slugs, block structure and images.

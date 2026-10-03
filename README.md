@@ -1,6 +1,6 @@
 # Bokföringsmatchen
 
-En lokal, responsiv och tvåspråkig demo för att jämföra redovisningsbyråer, beräkna ett indikativt pris och hitta praktiska ekonomiguider. Hela webbplatsen kan växlas mellan svenska och engelska. Projektet är byggt med Next.js, React och TypeScript och fungerar helt utan externa API:er eller kontoanslutningar.
+En lokal, responsiv och tvåspråkig demo för att jämföra redovisningsbyråer, beräkna ett indikativt pris och läsa ekonomiguider. Hela webbplatsen kan växlas mellan svenska och engelska. Projektet är byggt med Next.js, React och TypeScript och fungerar helt utan externa API:er eller kontoanslutningar.
 
 > **Demo-data:** Byråer, kontaktuppgifter, omdömen och prisuppgifter är fiktiva. Offertförfrågningar sparas endast lokalt i webbläsaren.
 
@@ -82,14 +82,24 @@ npx playwright install chromium
 - Begränsar och normaliserar felaktiga inmatningar.
 - Prisresultatet är en transparent lokal modell, inte ett verkligt erbjudande.
 
+### Verktyg
+
+- Headerns utfällbara meny **Verktyg** länkar till fem lokala, tvåspråkiga kalkylatorer.
+- Momskalkylator för 25, 12 och 6 procent, både framåt och baklänges.
+- Milersättningskalkylator med 2026 års schabloner för egen bil, förmånsbil och motorcykel.
+- Representationskalkylator för fika, måltider, event och gåvor med uppdelning av kostnad och moms.
+- Jämförelse mellan lön, utdelning och en uppskattad optimal kombination.
+- Utdelningskalkylator med grundbelopp, sparat utrymme, löneunderlag, omkostnadsbelopp och utdelningsbara medel.
+- Alla beräkningar görs lokalt i webbläsaren. Resultaten är uppskattningar och inte skatte- eller redovisningsrådgivning.
+
 ### Kunskapsbanken
 
-- 55 redaktionella, originalskrivna guider.
-- 786 ytterligare lokala ämnesguider från en kartläggning av publika ämnesidentifierare.
-- Kompletta svenska och engelska versioner med samma stabila artikelrutter.
-- Sticky sidomeny med huvudkategorier, underkategorier, artikelantal och delbara URL-filter.
-- Sökning och successiv visning om 24 artiklar.
-- Varje artikel har en egen lokal route, SEO-metadata, JSON-LD och relaterade guider.
+- 881 artiklar: de ursprungliga 786 artiklarna samt 95 nya artiklar från `Lumion_bokforingstips_utan_forfattaruppgifter.docx`.
+- Ytterligare 27 befintliga artiklar har kompletterats med relevant material från Lumion-dokumentet.
+- Länkar i Word-underlagen har utelämnats; inga externa artikellänkar lagras eller visas.
+- Bokföringstabeller och dokumentbilder följer respektive artikel i ursprunglig ordning.
+- Sökning, successiv visning och en sticky sidomeny med kategorier, underkategorier och artikelantal.
+- Varje artikel har en egen route och ingår i webbplatsens sitemap.
 
 ### Övrigt
 
@@ -100,9 +110,9 @@ npx playwright install chromium
 
 ## Svenska och engelska
 
-Webbplatsens gränssnitt, formulär, felmeddelanden, sökfilter, byrå- och stadsdata, metadata samt kunskapsbank finns på svenska och engelska. Språkvalet görs med jordglobssymbolen i headern, direkt efter knappen **Få gratis offert**. Menyn erbjuder **Svenska** och **English**, visar aktivt språk och kan användas med både mus och tangentbord.
+Webbplatsens gränssnitt, formulär, felmeddelanden, sökfilter, byrå- och stadsdata, metadata samt hela Kunskapsbanken finns på svenska och engelska. Den svenska artikeldatan återges ordagrant enligt Word-filen och den engelska datan ligger som en separat lokal översättning. Språkvalet görs med jordglobssymbolen i headern, direkt efter knappen **Få gratis offert**. Menyn erbjuder **Svenska** och **English**, visar aktivt språk och kan användas med både mus och tangentbord.
 
-Språken använder samma rutter och slugs. Det skapas alltså inga separata `/sv`- eller `/en`-adresser; `/kunskapsbanken` och en artikels befintliga URL fungerar på båda språken. Användaren kan därmed byta språk utan att lämna den aktuella sidan, förlora query-parametrar eller starta om ett pågående lokalt flöde.
+Språken använder samma rutter. Det skapas alltså inga separata `/sv`- eller `/en`-adresser. Användaren kan därmed byta språk utan att lämna den aktuella sidan, förlora query-parametrar eller starta om ett pågående lokalt flöde.
 
 ### Så fungerar språkvalet
 
@@ -116,16 +126,14 @@ Om cookien saknas eller innehåller ett okänt värde används svenska. Språkva
 ### Innehållstäckning
 
 - Alla gemensamma UI-komponenter och samtliga statiska och dynamiska sidor har svenska och engelska texter.
-- De 55 redaktionella originalguiderna har kompletta engelska versioner, inklusive rubriker, ingresser, artikelblock, SEO-text och bildbeskrivningar.
-- Samtliga 786 katalogguider har engelska ämnesrubriker samt engelska artikelmallar, sammanfattningar, metadata och bildbeskrivningar.
-- Kategorier och underkategorier i Kunskapsbankens sidomeny visas på valt språk, medan interna identifierare är stabila mellan språken.
+- Kunskapsbankens rubriker, ingresser, stycken, listor och tabelltexter finns på svenska och engelska. Slugs, kategorier, bilder och blockstruktur är gemensamma mellan språken.
 - Fiktiva byråer, tjänster, ortspresentationer och vanliga frågor lokaliseras utan att namn, ID:n, kontaktuppgifter eller URL-slugs ändras.
 
 ### Testa språkväxlingen manuellt
 
 1. Starta webbplatsen med `npm run dev` och öppna [http://localhost:3000](http://localhost:3000).
 2. Tryck på jordglobssymbolen i headern och välj **English**. Kontrollera att sidinnehåll, navigation och formulärtexter växlar utan att URL:en ändras.
-3. Navigera till `/kunskapsbanken`, öppna både en redaktionell guide och en katalogguide och kontrollera rubrik, artikeltext, kategorier och metadata.
+3. Navigera till `/kunskapsbanken`, sök efter en engelsk artikel och öppna den. Rubrik, artikeltext och tabellrubriker ska vara engelska.
 4. Ladda om sidan eller stäng och öppna fliken. Engelska ska vara kvar tack vare `bokforingsmatchen-language`.
 5. Välj **Svenska** igen och verifiera samma flöde i desktop- och mobilmenyn.
 
@@ -133,18 +141,7 @@ För att testa förstahandsbeteendet på nytt kan språk-cookien tas bort i webb
 
 ## Kunskapsbanken
 
-Den publika [Bokföringstips-sitemapen](https://www.bokforingstips.se/sitemap.xml) som kartlades omfattade 824 URL:er och 786 artikelämnen:
-
-| Ämnesområde | Antal |
-| --- | ---: |
-| Bokföring | 396 |
-| Ekonomistyrning | 251 |
-| Redovisningsnormer | 116 |
-| Deklaration | 22 |
-| Blogg | 1 |
-| **Totalt** | **786** |
-
-Endast publika ämnesidentifierare användes för att skapa det lokala indexet. Rubriker, sammanfattningar, artikeltexter och visuella element i projektet är nyskrivna och lokala; inga artikeltexter, bilder eller företagsprofiler har kopierats.
+Kunskapsbanken innehåller 881 artiklar. Grundmaterialet med 786 artiklar kommer från `Bokforingstips_omskrivna_artiklar.docx`. En jämförelse med `Lumion_bokforingstips_utan_forfattaruppgifter.docx` gav 95 nya artiklar och meningsfulla kompletteringar i 27 befintliga artiklar. Rubriker, stycken, mellanrubriker, listor och tabeller bevaras strukturerat, medan länkar i Word-underlagen hoppas över. Samtliga artiklar finns som kompletta lokala svenska och engelska versioner med gemensamma slugs och identisk blockstruktur.
 
 Mer information om route-täckningen finns i [docs/route-manifest.md](docs/route-manifest.md).
 
@@ -156,8 +153,10 @@ Mer information om route-täckningen finns i [docs/route-manifest.md](docs/route
 | `/sok-byra` | Sök och filtrera lokala demo-byråer |
 | `/fa-offert` | Interaktivt offertflöde |
 | `/priskalkylator` | Indikativ prisberäkning |
-| `/kunskapsbanken` | Sökbar guidekatalog |
-| `/kunskapsbanken/[slug]` | Dynamisk guideartikel |
+| `/verktyg` | Översikt över de fem ekonomiverktygen |
+| `/verktyg/[slug]` | Moms, milersättning, representation, lön/utdelning och utdelningsutrymme |
+| `/kunskapsbanken` | Sökbar artikelkatalog med kategori- och underkategorimeny |
+| `/kunskapsbanken/[slug]` | Dynamisk sida för en importerad artikel |
 | `/redovisningsbyra/[city]` | Dynamisk stadssida |
 | `/foretag/[slug]` | Dynamisk byråprofil |
 | `/priser` | Prispaket |
@@ -172,7 +171,7 @@ Alla rutter ovan visar svenska eller engelska utifrån det sparade språkvalet. 
 ```text
 app/                    Next.js-rutter, språkstyrd metadata och global styling
 components/             Återanvändbara UI-, språk- och formulärkomponenter
-data/                   Fiktiv data, svenska/engelska artiklar och ämneskatalog
+data/                   Byrå-, orts-, artikel-, kategori- och gränssnittsdata
 lib/                    Språkgrund, serverlocale, prisberäkning och lead-adapter
 tests/                  Playwright-tester för kritiska användarflöden
 docs/                   Route-manifest och projektdokumentation
@@ -181,11 +180,17 @@ docs/                   Route-manifest och projektdokumentation
 Några centrala filer:
 
 - `data/agencies.ts` – fiktiva byråprofiler
-- `data/articles.ts` – svenska redaktionella artiklar och locale-medvetna artikeluppslag
-- `data/articles.en.ts` – kompletta engelska versioner av de 55 redaktionella guiderna
-- `data/knowledge-topic-catalog.ts` – lokal ämneskatalog och artikelmallar för 786 guider
-- `data/catalog-titles.en.ts` – engelska rubriker för samtliga katalogämnen
-- `data/knowledge-taxonomy.ts` – sidomenyns kategorier och underkategorier
+- `data/knowledge-articles.json` – samtliga importerade artikelblock och tabeller
+- `data/knowledge-article-index.json` – lättviktsindex för sökning och filtrering
+- `data/knowledge-articles.en.json` – kompletta engelska artikelblock och tabeller
+- `data/knowledge-article-index.en.json` – engelskt sök- och filtreringsindex
+- `data/knowledge-taxonomy.ts` – kategorier, underkategorier och lokaliserade namn
+- `scripts/import-knowledge-docx.py` – reproducerbar import från Word-filen utan URL-rader
+- `scripts/verify-knowledge-import.py` – ordagrann kontroll av rubriker, texter och tabellceller
+- `scripts/translate-knowledge-articles.py` – reproducerbar lokal svensk–engelsk översättning
+- `scripts/verify-knowledge-locales.py` – strukturkontroll mellan båda språkversionerna
+- `scripts/compare-lumion-knowledge.ps1` – jämförelse mellan Lumion-dokumentet och Kunskapsbanken
+- `scripts/import-lumion-knowledge.ps1` – reproducerbar import av 95 nya artiklar och 27 kompletteringar
 - `data/localization.ts` – engelska varianter av tjänster, byrådata, orter, FAQ och kategorinamn
 - `lib/i18n.ts` – locale-typ, cookieinställning och gemensam översättningsfunktion
 - `lib/i18n-server.ts` – serverläsning av språk-cookien för SSR och metadata
@@ -225,6 +230,5 @@ Playwright täcker de viktigaste flödena i desktop-Chromium och en emulerad iPh
 - FAQ-accordion
 - mobilmeny
 - språkväxling, kvarstående språkval och återgång till svenska
-- engelskt serverrenderat innehåll och engelska artikelversioner
-- sökning av en katalogiserad kunskapsbanksartikel
-- filtrering via kunskapsbankens sidomeny
+- svensk och engelsk navigation i Kunskapsbanken
+- kategorifilter, underkategorier, artikelsökning, artikelroute och tabellåtergivning
