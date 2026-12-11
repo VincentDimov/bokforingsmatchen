@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PricingCard } from "@/components/PricingCard";
 import { getServerLanguage } from "@/lib/i18n-server";
 
@@ -78,6 +79,23 @@ export default async function PricingPage() {
                 <tr><td>{t("Fördjupad statistik", "Detailed statistics")}</td><td>–</td><td>–</td><td>✓</td></tr>
               </tbody>
             </table>
+          </div>
+        </div>
+      </section>
+      <section className="section section-sky" id="marknadsplats">
+        <div className="container">
+          <div className="section-heading">
+            <p className="eyebrow">{t("Offertmarknadsplatsen", "The quote marketplace")}</p>
+            <h2>{t("Lämna offerter på öppna ekonomiuppdrag", "Send quotes on open finance assignments")}</h2>
+            <p>{t("Utöver katalogpaketen kan byråer offerera på uppdrag som köpare beskriver. Modellerna nedan är illustrativa – i demon sker ingen betalning.", "In addition to the directory plans, firms can quote on assignments described by buyers. The models below are illustrative – no payment is taken in the demo.")}</p>
+          </div>
+          <div className="plan-grid">
+            <article className="category-panel"><h3>{t("Per offert", "Per quote")}</h3><p className="plan-price">{t("149 kr / offert", "SEK 149 / quote")}</p><p>{t("Ni betalar en kredit för varje offert ni lämnar. Nya demobyråer startar med 10 krediter.", "You pay one credit for each quote you send. New demo firms start with 10 credits.")}</p></article>
+            <article className="category-panel category-panel-soft"><h3>{t("Fri offertering", "Unlimited quoting")}</h3><p className="plan-price">{t("1 495 kr / mån", "SEK 1,495 / month")}</p><p>{t("Obegränsat antal offerter inom era bevakningar. Byt modell under Profil och inställningar.", "Unlimited quotes within your watches. Switch model under Profile and settings.")}</p></article>
+          </div>
+          <div className="hero-actions hero-actions-left">
+            <Link className="button button-primary" href="/for-byraer">{t("Så fungerar marknadsplatsen", "How the marketplace works")}</Link>
+            <Link className="button button-outline" href="/byra/uppdrag">{t("Se öppna uppdrag (demo)", "See open assignments (demo)")}</Link>
           </div>
         </div>
       </section>

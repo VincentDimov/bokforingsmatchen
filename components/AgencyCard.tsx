@@ -8,9 +8,10 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { localizeAgency, localizeCity, localizeService } from "@/data/localization";
 import { localeTag } from "@/lib/i18n";
 
-export function AgencyCard({ agency: sourceAgency }: { agency: Agency }) {
+/** `preLocalized` skips translation for records that already hold display text. */
+export function AgencyCard({ agency: sourceAgency, preLocalized = false }: { agency: Agency; preLocalized?: boolean }) {
   const { locale, t } = useLanguage();
-  const agency = localizeAgency(sourceAgency, locale);
+  const agency = preLocalized ? sourceAgency : localizeAgency(sourceAgency, locale);
   const sourceCity = getCityBySlug(agency.city);
   const city = sourceCity ? localizeCity(sourceCity, locale) : undefined;
   const visibleServices = agency.services.slice(0, 3)
