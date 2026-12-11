@@ -107,6 +107,8 @@ export interface Job {
   awardedQuoteId?: string;
   completedAt?: string;
   closedAt?: string;
+  /** How many times the buyer has extended the deadline. */
+  extensions?: number;
   legacyLeadKey?: string;
   source: JobSource;
 }
@@ -253,3 +255,5 @@ export type QuoteSortKey = "annual-cost" | "rating" | "response-time" | "start-d
 export const BUYER_ID = "buyer-local";
 export const MAX_QUOTES_PER_JOB = 5;
 export const JOB_LIFETIME_DAYS = 30;
+export const JOB_EXTENSION_DAYS = 14;
+export const MAX_JOB_EXTENSIONS = 2;

@@ -5,6 +5,8 @@ import { AgencyCard } from "@/components/AgencyCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CTASection } from "@/components/CTASection";
 import { AgencyReviews } from "@/components/marketplace/AgencyReviews";
+import { SaveAgencyButton } from "@/components/marketplace/SaveAgencyButton";
+import { LocalProfileText } from "@/components/marketplace/LocalProfileText";
 import { SectionHeading } from "@/components/SectionHeading";
 import { agencies, getAgencyBySlug, getAgencyOrFallback } from "@/data/agencies";
 import { getCityBySlug } from "@/data/cities";
@@ -159,7 +161,7 @@ export default async function AgencyProfilePage({ params }: AgencyPageProps) {
             </div>
             <div>
               <h1>{agency.name}</h1>
-              <p>{agency.tagline}</p>
+              <LocalProfileText agencyId={rawAgency.id} field="tagline" fallback={agency.tagline} />
               <p>{city?.name ?? agency.city} · {displayPrice(agency.priceFrom, locale)}</p>
               <div className="agency-badges">
                 {agency.isVerified && (
@@ -173,9 +175,12 @@ export default async function AgencyProfilePage({ params }: AgencyPageProps) {
                 )}
               </div>
             </div>
-            <Link href={`/fa-offert?byra=${encodeURIComponent(agency.slug)}`} className="button button-primary">
-              {t("Begär offert från denna byrå", "Request a quote from this firm")}
-            </Link>
+            <div className="profile-hero-actions">
+              <Link href={`/fa-offert?byra=${encodeURIComponent(agency.slug)}`} className="button button-primary">
+                {t("Begär offert från denna byrå", "Request a quote from this firm")}
+              </Link>
+              {!isGeneratedProfile && <SaveAgencyButton slug={agency.slug} name={agency.name} variant="full" />}
+            </div>
           </div>
         </div>
       </section>
@@ -184,7 +189,7 @@ export default async function AgencyProfilePage({ params }: AgencyPageProps) {
         <div className="container profile-content">
           <div>
             <h2>{t(`Om ${agency.name}`, `About ${agency.name}`)}</h2>
-            <p className="profile-description">{agency.description}</p>
+            <LocalProfileText agencyId={rawAgency.id} field="description" fallback={agency.description} className="profile-description" />
             {isGeneratedProfile && (
               <p className="profile-description" style={{ marginTop: 16 }}>
                 {t(

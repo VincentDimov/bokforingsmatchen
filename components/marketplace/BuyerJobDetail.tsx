@@ -10,9 +10,9 @@ import { getCategoryForService } from "@/data/marketplace-categories";
 import { inclusionOptions, jobStatusLabels, optionLabel, quoteStatusLabels } from "@/data/marketplace-options";
 import { formatDate, formatHours, getAgencyById, jobCityName, jobDescription, jobTitle, quoteMessage, reviewText } from "@/lib/marketplace/display";
 import { useMarketplaceData } from "@/lib/marketplace/hooks";
-import { activeQuotes, annualCost, averageRating, effectiveJobStatus, formatSek, isJobOpenForQuotes, responseHours, sortQuotes } from "@/lib/marketplace/logic";
-import { BUYER_ID, acceptQuote, cancelJob, completeJob, createReview, declineQuote, getSnapshot, markQuotesViewed } from "@/lib/marketplace/store";
-import type { InclusionId, Quote, QuoteSortKey } from "@/lib/marketplace/types";
+import { activeQuotes, annualCost, averageRating, canExtendJob, effectiveJobStatus, isQuoteExpired, formatSek, isJobOpenForQuotes, responseHours, sortQuotes } from "@/lib/marketplace/logic";
+import { BUYER_ID, MarketplaceError, acceptQuote, cancelJob, completeJob, extendJob, createReview, declineQuote, getSnapshot, markQuotesViewed } from "@/lib/marketplace/store";
+import { JOB_EXTENSION_DAYS, MAX_JOB_EXTENSIONS, type InclusionId, type Quote, type QuoteSortKey } from "@/lib/marketplace/types";
 
 export function priceLabel(quote: Pick<Quote, "pricingModel" | "amount" | "estimatedHoursPerMonth">, locale: "sv" | "en"): string {
   const amount = formatSek(quote.amount, locale);
@@ -88,7 +88,11 @@ export function BuyerJobDetail({ jobId }: { jobId: string }) {
     try {
       setActionError("");
       await action();
-    } catch {
+    } catch (error) {
+      if (error instanceof MarketplaceError && error.code === "quote-expired") {
+        setActionError(t("Offerten har passerat sitt giltighetsdatum. Be byrån om en uppdaterad offert via meddelanden.", "The quote has passed its validity date. Ask the firm for an updated quote via messages."));
+        return;
+      }
       setActionError(t("Åtgärden kunde inte genomföras. Uppdraget kan ha ändrats i en annan flik.", "The action could not be completed. The assignment may have changed in another tab."));
     }
   };
@@ -115,8 +119,23 @@ export function BuyerJobDetail({ jobId }: { jobId: string }) {
             <span className="badge soft">{t(`${activeQuotes(quotes).length} av ${job.maxQuotes} offerter`, `${activeQuotes(quotes).length} of ${job.maxQuotes} quotes`)}</span>
           </div>
         </div>
-        {open && !confirmClose && <button type="button" className="button button-outline" onClick={() => setConfirmClose(true)}>{t("Stäng uppdraget", "Close the assignment")}</button>}
+        <div className="job-header-actions">
+          {canExtendJob(job) && (
+            <button type="button" className="button button-outline" onClick={() => guard(() => extendJob(job.id))}>
+              {status === "expired" ? t(`Öppna igen i ${JOB_EXTENSION_DAYS} dagar`, `Reopen for ${JOB_EXTENSION_DAYS} days`) : t(`Förläng med ${JOB_EXTENSION_DAYS} dagar`, `Extend by ${JOB_EXTENSION_DAYS} days`)}
+            </button>
+          )}
+          {visibleQuotes.length > 0 && <button type="button" className="button button-outline" onClick={() => window.print()}>{t("Skriv ut jämförelsen", "Print the comparison")}</button>}
+          {open && !confirmClose && <button type="button" className="button button-outline" onClick={() => setConfirmClose(true)}>{t("Stäng uppdraget", "Close the assignment")}</button>}
+        </div>
       </header>
+      {status === "expired" && (
+        <p className="info-note" role="status">
+          {canExtendJob(job)
+            ? t(`Uppdraget har gått ut och tar inte emot nya offerter. Du kan öppna det igen ${MAX_JOB_EXTENSIONS - (job.extensions ?? 0)} gång(er) till.`, `The assignment has expired and no longer accepts quotes. You can reopen it ${MAX_JOB_EXTENSIONS - (job.extensions ?? 0)} more time(s).`)
+            : t("Uppdraget har gått ut och kan inte förlängas mer. Beskriv ett nytt uppdrag om du fortfarande behöver hjälp.", "The assignment has expired and cannot be extended again. Describe a new assignment if you still need help.")}
+        </p>
+      )}
       {confirmClose && (
         <div className="confirm-box" role="group" aria-label={t("Bekräfta stängning", "Confirm closing")}>
           <p>{t("När uppdraget stängs kan inga fler offerter lämnas och väntande offerter avböjs.", "When the assignment is closed no more quotes can be sent and pending quotes are declined.")}</p>
@@ -232,10 +251,12 @@ export function BuyerJobDetail({ jobId }: { jobId: string }) {
                     const agency = getAgencyById(quote.agencyId);
                     const name = agency?.name ?? quote.agencyId;
                     const pending = quote.status === "sent" || quote.status === "viewed";
+                    const lapsed = isQuoteExpired(quote);
                     const unread = unreadByAgency[quote.agencyId] ?? 0;
                     return (
                       <td key={quote.id} className="compare-actions">
-                        {open && pending && <button type="button" className="button button-primary" aria-label={t(`Acceptera offerten från ${name}`, `Accept the quote from ${name}`)} onClick={() => setPendingAccept(quote.id)}>{t("Acceptera", "Accept")}</button>}
+                        {open && pending && lapsed && <span className="badge full-badge">{t("Giltighetstiden har passerat", "Validity has passed")}</span>}
+                        {open && pending && !lapsed && <button type="button" className="button button-primary" aria-label={t(`Acceptera offerten från ${name}`, `Accept the quote from ${name}`)} onClick={() => setPendingAccept(quote.id)}>{t("Acceptera", "Accept")}</button>}
                         {open && pending && <button type="button" className="button button-outline" aria-label={t(`Avböj offerten från ${name}`, `Decline the quote from ${name}`)} onClick={() => guard(() => declineQuote(quote.id))}>{t("Avböj", "Decline")}</button>}
                         <button type="button" className="text-button" aria-label={t(`Meddelanden med ${name}`, `Messages with ${name}`) + (unread ? t(` (${unread} olästa)`, ` (${unread} unread)`) : "")} onClick={() => { setActiveThread(quote.agencyId); document.getElementById("buyer-messages")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
                           {t("Meddelanden", "Messages")}{unread > 0 && <span className="count-pill">{unread}</span>}

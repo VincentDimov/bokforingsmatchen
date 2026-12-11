@@ -92,3 +92,20 @@ Beslut som fattats utan att fråga, med motivering. Nyast sist inom varje avsnit
 28. **Hydreringssäkra bekräftelser i testerna.** Knappar som öppnar en inline-bekräftelse
     klickas om tills bekräftelsen syns, eftersom ett klick före hydrering annars kan försvinna
     när många tester körs parallellt.
+
+## Vidareutveckling
+
+29. **Offertens giltighet gäller.** En väntande offert vars giltighetsdatum har passerat kan inte
+    accepteras (kontrolleras både i gränssnittet och i datalagret, felkod `quote-expired`).
+    Köparen kan fortfarande avböja den eller be om en ny via meddelanden.
+30. **Förlängning.** Köparen kan förlänga ett öppet uppdrag med 14 dagar, högst två gånger. Ett
+    utgånget uppdrag öppnas då igen med 14 dagar räknat från idag.
+31. **Utskrift** använder webbläsarens utskrift och en print-stilmall som döljer navigation,
+    knappar och meddelanden. Ingen PDF-generator behövs.
+32. **Offertmall för byråer.** Byrån kan fylla formuläret från sin senaste offert på ett annat
+    uppdrag. Datum fylls inte i från mallen eftersom de alltid ska vara aktuella.
+33. **Lokala profiländringar syns på den publika profilen** efter hydrering, med en markering om
+    att texten är ändrad i den här webbläsaren. Servern renderar fortfarande originaltexten.
+34. **Sparade byråer** lagras som profil-slugs under `bokforingsmatchen-shortlist` (högst 12)
+    och raderas med *Radera all lokal data*. Spara-knappen ligger bredvid kortlänken, inte i den,
+    så att interaktiva element inte nästlas.

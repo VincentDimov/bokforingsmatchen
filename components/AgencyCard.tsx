@@ -7,9 +7,10 @@ import type { Agency } from "@/data/types";
 import { useLanguage } from "@/components/LanguageProvider";
 import { localizeAgency, localizeCity, localizeService } from "@/data/localization";
 import { localeTag } from "@/lib/i18n";
+import { SaveAgencyButton } from "@/components/marketplace/SaveAgencyButton";
 
-/** `preLocalized` skips translation for records that already hold display text. */
-export function AgencyCard({ agency: sourceAgency, preLocalized = false }: { agency: Agency; preLocalized?: boolean }) {
+/** `preLocalized` skips translation for records that already hold display text. `showSave` adds the shortlist toggle. */
+export function AgencyCard({ agency: sourceAgency, preLocalized = false, showSave = true }: { agency: Agency; preLocalized?: boolean; showSave?: boolean }) {
   const { locale, t } = useLanguage();
   const agency = preLocalized ? sourceAgency : localizeAgency(sourceAgency, locale);
   const sourceCity = getCityBySlug(agency.city);
@@ -19,6 +20,7 @@ export function AgencyCard({ agency: sourceAgency, preLocalized = false }: { age
     .filter((service): service is string => Boolean(service));
 
   return (
+    <div className="agency-card-shell">
     <Link href={`/foretag/${agency.slug}`} className="agency-card" aria-label={t(`Visa profil för ${agency.name}`, `View ${agency.name}'s profile`)}>
       <div className="agency-banner" style={{ background: `linear-gradient(135deg, ${agency.logoAccent}35, #e8f1fc 54%, #f8ddb2)` }}>
         <span className="agency-monogram" style={{ color: agency.logoAccent }}>{agency.logoInitials}</span>
@@ -44,5 +46,7 @@ export function AgencyCard({ agency: sourceAgency, preLocalized = false }: { age
         </div>
       </div>
     </Link>
+    {showSave && <SaveAgencyButton slug={agency.slug} name={agency.name} />}
+    </div>
   );
 }

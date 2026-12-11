@@ -5,11 +5,14 @@ import {
   applyNewQuote,
   applyWithdrawal,
   averageRating,
+  canExtendJob,
   canTransitionJob,
   canTransitionQuote,
   effectiveJobStatus,
+  extendedExpiry,
   filterJobs,
   formatSek,
+  isQuoteExpired,
   jobMatchesWatch,
   nextReference,
   quoteEligibility,
@@ -149,5 +152,22 @@ test.describe("marketplace logic", () => {
     expect(nextReference(1042, NOW)).toBe("BM-2026-1042");
     expect(averageRating([])).toBeNull();
     expect(averageRating([{ rating: 5 }, { rating: 4 }])).toBe(4.5);
+  });
+
+  test("quotes past their validity date cannot be accepted", () => {
+    const { job } = seedJob("konsult-sthlm");
+    const quote = quoteFor(job, "agency-001", { validUntil: "2026-11-30" });
+    expect(isQuoteExpired(quote, new Date("2026-11-30T20:00:00.000Z"))).toBe(false);
+    expect(isQuoteExpired(quote, new Date(NOW))).toBe(true);
+    expect(isQuoteExpired({ ...quote, status: "accepted" }, new Date(NOW))).toBe(false);
+  });
+
+  test("jobs can be extended twice and reopen from today when expired", () => {
+    const { job } = seedJob("konsult-sthlm");
+    expect(canExtendJob(job)).toBe(true);
+    expect(canExtendJob({ ...job, extensions: 2 })).toBe(false);
+    expect(canExtendJob({ ...job, status: "awarded" })).toBe(false);
+    expect(extendedExpiry({ expiresAt: "2026-12-10T10:00:00.000Z" }, NOW)).toBe("2026-12-24T10:00:00.000Z");
+    expect(extendedExpiry({ expiresAt: "2026-11-01T10:00:00.000Z" }, NOW)).toBe("2026-12-15T10:00:00.000Z");
   });
 });

@@ -13,6 +13,9 @@ import {
   jobMatchesWatch,
   nextReference,
   quoteEligibility,
+  canExtendJob,
+  extendedExpiry,
+  isQuoteExpired,
 } from "./logic";
 import { buildExampleJob, buildSeedState } from "./seed";
 import {
@@ -57,7 +60,8 @@ export type MarketplaceErrorCode =
   | "full"
   | "already-quoted"
   | "no-credits"
-  | "invalid";
+  | "invalid"
+  | "quote-expired";
 
 export class MarketplaceError extends Error {
   constructor(public readonly code: MarketplaceErrorCode, message?: string) {
@@ -365,6 +369,17 @@ export async function cancelJob(jobId: string, buyerId: string = BUYER_ID): Prom
   });
 }
 
+/** Pushes the deadline by JOB_EXTENSION_DAYS, also reopening a job that has expired. */
+export async function extendJob(jobId: string, buyerId: string = BUYER_ID): Promise<Job> {
+  return mutate((state) => {
+    const job = requireBuyerJob(state, jobId, buyerId);
+    if (!canExtendJob(job)) throw new MarketplaceError("closed");
+    job.expiresAt = extendedExpiry(job, nowIso());
+    job.extensions = (job.extensions ?? 0) + 1;
+    return structuredClone(job);
+  });
+}
+
 export async function completeJob(jobId: string, buyerId: string = BUYER_ID): Promise<Job> {
   return mutate((state) => {
     const job = requireBuyerJob(state, jobId, buyerId);
@@ -463,6 +478,7 @@ export async function acceptQuote(quoteId: string, buyerId: string = BUYER_ID): 
     if (!quote) throw new MarketplaceError("not-found");
     const job = requireBuyerJob(state, quote.jobId, buyerId);
     if (!isJobOpenForQuotes(job)) throw new MarketplaceError("closed");
+    if (isQuoteExpired(quote)) throw new MarketplaceError("quote-expired");
     const result = applyAcceptQuote(job, state.quotes, quoteId, nowIso());
     Object.assign(job, result.job);
     state.quotes = result.quotes;

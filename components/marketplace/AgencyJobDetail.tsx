@@ -36,11 +36,14 @@ function JobDetail({ agency, jobId }: { agency: Agency; jobId: string }) {
     const state = await getSnapshot();
     const job = state.jobs.find((candidate) => candidate.id === jobId) ?? null;
     const account = state.accounts.find((candidate) => candidate.agencyId === agency.id) ?? null;
-    return { job, quotes: job ? state.quotes.filter((quote) => quote.jobId === job.id) : [], account };
+    const template = state.quotes
+      .filter((quote) => quote.agencyId === agency.id && quote.jobId !== jobId && quote.status !== "withdrawn")
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0] ?? null;
+    return { job, quotes: job ? state.quotes.filter((quote) => quote.jobId === job.id) : [], account, template };
   }, [jobId, agency.id]);
 
   if (data === undefined) return <div className="knowledge-loading">{t("Laddar uppdraget…", "Loading the assignment…")}</div>;
-  const { job, quotes, account } = data;
+  const { job, quotes, account, template } = data;
   if (!job) {
     return <div className="empty-state"><h2>{t("Uppdraget hittades inte", "Assignment not found")}</h2><p>{t("Det kan ha tagits bort när demodatan återställdes.", "It may have been removed when the demo data was reset.")}</p><Link className="button button-primary" href="/byra/uppdrag">{t("Till öppna uppdrag", "To open assignments")}</Link></div>;
   }
@@ -134,6 +137,20 @@ function JobDetail({ agency, jobId }: { agency: Agency; jobId: string }) {
       ) : (
         <form className="quote-form" onSubmit={submit} noValidate aria-labelledby="quote-form-heading">
           <h2 id="quote-form-heading">{t("Lämna offert", "Send a quote")}</h2>
+          {template && (
+            <div className="template-note">
+              <p>{t(`Spara tid: utgå från er senaste offert (${priceLabel(template, "sv")}).`, `Save time: start from your latest quote (${priceLabel(template, "en")}).`)}</p>
+              <button type="button" className="button button-outline" onClick={() => {
+                setModel(template.pricingModel);
+                setAmount(String(template.amount));
+                setHours(template.estimatedHoursPerMonth ? String(template.estimatedHoursPerMonth) : "");
+                setIncluded(template.included);
+                setExtras(template.extras.join("\n"));
+                setMessage(template.message);
+                setErrors({});
+              }}>{t("Fyll i från senaste offerten", "Fill in from latest quote")}</button>
+            </div>
+          )}
           {perQuote && (
             <p className="credit-note">
               {credits > 0

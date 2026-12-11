@@ -86,6 +86,7 @@ Köpare beskriver ett ekonomiuppdrag en gång och får upp till fem offerter fr�
 - **Köparens konto:** jämförelsetabell med uppskattad årskostnad, betyg, svarstid och startdatum, sortering, meddelanden per byrå, acceptera/avböj (övriga väntande offerter avböjs automatiskt), stäng uppdrag, markera som slutfört och lämna omdöme som visas på byråns profil.
 - **Byråsidan:** demoinloggning som byrå, uppdragstavla med filter och bevakningar, anonymiserad uppdragsvy, offertformulär (fast pris per månad, totalpris eller timpris), spärr vid fem aktiva offerter, egna offerter med meddelanden och tillbakadragning, profil- och notisinställningar samt demokrediter eller fri offertering kopplat till `/priser#marknadsplats`.
 - **Integration:** headerns *Beskriv ditt uppdrag*, *Logga in (demo)* och notisklocka med räknare, startsidans kategoriväljare, fyrstegsguide, kategorikort, demosiffror och senaste omdömen, omdömen och *Begär offert från denna byrå* på profiler, offert-CTA på ortsidor och i sökningen samt kontextuell CTA i varje kunskapsbanksartikel.
+- **Mer för köpare och byråer:** spara byråer med hjärtat och be om offert direkt från *Mina uppdrag*, förläng uppdrag med 14 dagar (högst två gånger), skriv ut jämförelsen, offerter som passerat giltighetsdatum kan inte accepteras, byråer kan utgå från sin senaste offert och deras lokala profiländringar syns på profilen.
 - **Integritet:** köparens kontaktuppgifter visas för en byrå först när dess offert har accepterats. Demodata kan återställas och all lokal data raderas från *Mina uppdrag* och integritetspolicyn.
 
 ### Priskalkylator
@@ -250,7 +251,7 @@ Projektet är en lokal demo och har inga konfigurerade externa tjänster eller m
 
 - Formulärdata lämnar inte webbläsaren.
 - Inskickade demo-leads och intresseanmälningar sparas i lokal webbläsarlagring när den är tillgänglig.
-- Marknadsplatsen sparar uppdrag, offerter, meddelanden, omdömen och byråinställningar under `bokforingsmatchen-marketplace`, demorollen under `bokforingsmatchen-session` och formulärutkast under `bokforingsmatchen-quote-draft`. Bifogade filer sparas aldrig, bara filnamnen.
+- Marknadsplatsen sparar uppdrag, offerter, meddelanden, omdömen och byråinställningar under `bokforingsmatchen-marketplace`, demorollen under `bokforingsmatchen-session` och formulärutkast under `bokforingsmatchen-quote-draft` och sparade byråer under `bokforingsmatchen-shortlist`. Bifogade filer sparas aldrig, bara filnamnen.
 - Äldre förfrågningar i `bokforingsmatchen-leads` migreras till uppdrag en gång. Nyckeln lämnas orörd och nya förfrågningar skrivs fortfarande dit. Migrerade poster noteras i `bokforingsmatchen-leads-migrated`.
 - *Återställ demodata* tar bort egna uppdrag och återskapar demodatan. *Radera all lokal data* tar bort alla `bokforingsmatchen-`-nycklar men lämnar språkcookien.
 - Språkvalet sparas i den nödvändiga förstapartscookien `bokforingsmatchen-language` i högst ett år. Cookien innehåller endast `sv` eller `en`, gäller för webbplatsens egen domän och används enbart för att komma ihåg visningsspråket.

@@ -107,7 +107,7 @@ function Editor({ agency }: { agency: Agency }) {
       </form>
       <aside className="profile-preview" aria-label={t("Förhandsvisning", "Preview")}>
         <p className="eyebrow">{t("Förhandsvisning", "Preview")}</p>
-        <AgencyCard agency={preview} preLocalized />
+        <AgencyCard agency={preview} showSave={false} preLocalized />
         <Link className="text-link" href={`/foretag/${agency.slug}`}>{t("Öppna den publika profilen", "Open the public profile")}</Link>
       </aside>
     </div>

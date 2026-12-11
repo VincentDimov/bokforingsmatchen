@@ -41,6 +41,15 @@ Arbetsbranch: `feature/offertmarknadsplats`
 - Byråvyns räknare skrev "1 offerter av 5"; nu "1 av 5 offerter" som på köparsidan.
 - Verktygsmenyn täckte startsidans rubrik efter att headern fått fler knappar; menyn är smalare.
 
+## Vidareutveckling
+
+- Utgångna offerter kan inte accepteras; köparen kan förlänga uppdrag (14 dagar, högst två gånger).
+- Utskrift av offertjämförelsen.
+- Byråer kan fylla offertformuläret från sin senaste offert.
+- Lokala profiländringar syns på den publika profilen.
+- Sparade byråer (hjärta på kort och profiler) med direkt offertförfrågan i *Mina uppdrag*.
+- `npm test`: 62 av 62 gröna.
+
 ## Kända begränsningar
 
 - All data finns i en webbläsare. Köpare och byrå delar samma lagring, så demon visar båda
@@ -48,6 +57,6 @@ Arbetsbranch: `feature/offertmarknadsplats`
 - Demoinloggningen har inga lösenord och skyddar ingenting.
 - Krediter och abonnemang är illustrativa; ingen betalning sker.
 - Bifogade filer sparas inte, bara filnamnen.
-- Byråns lokala profiländringar visas i byråvyerna och förhandsvisningen. Den publika profilsidan
-  renderas på servern från `data/agencies.ts` och visar därför originaltexten.
+- Byråns lokala profiländringar av slogan och beskrivning visas på den publika profilen först efter
+  att sidan laddats i webbläsaren; servern och sökmotorer ser originaltexten.
 - Ingen e-post eller push skickas; notiser är en räknare i headern.

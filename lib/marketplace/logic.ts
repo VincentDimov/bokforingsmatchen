@@ -1,5 +1,7 @@
 import type { Agency } from "../../data/types";
 import {
+  JOB_EXTENSION_DAYS,
+  MAX_JOB_EXTENSIONS,
   MAX_QUOTES_PER_JOB,
   type AgencyAccount,
   type AgencyProfileOverrides,
@@ -234,4 +236,22 @@ export function formatSek(amount: number, locale: "sv" | "en"): string {
 
 export function addDays(iso: string, days: number): string {
   return new Date(toTime(iso) + days * 864e5).toISOString();
+}
+
+/** A pending quote whose validity date has passed (valid through the whole day). */
+export function isQuoteExpired(quote: Pick<Quote, "status" | "validUntil">, now: Date = new Date()): boolean {
+  if (quote.status !== "sent" && quote.status !== "viewed") return false;
+  const end = toTime(`${quote.validUntil.slice(0, 10)}T23:59:59.999Z`);
+  return Number.isFinite(end) && end < now.getTime();
+}
+
+/** Whether the buyer may push the deadline: not awarded or closed, and extensions left. */
+export function canExtendJob(job: Pick<Job, "status" | "extensions">): boolean {
+  return (job.status === "open" || job.status === "quotes-received") && (job.extensions ?? 0) < MAX_JOB_EXTENSIONS;
+}
+
+/** New deadline after an extension, counted from today if the job had already expired. */
+export function extendedExpiry(job: Pick<Job, "expiresAt">, nowIso: string): string {
+  const base = toTime(job.expiresAt) > toTime(nowIso) ? job.expiresAt : nowIso;
+  return addDays(base, JOB_EXTENSION_DAYS);
 }

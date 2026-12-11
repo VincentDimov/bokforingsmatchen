@@ -200,3 +200,40 @@ test("switching language on marketplace pages keeps the URL and the local state"
   await expect(page).toHaveURL(/\/uppdrag\/bokforing$/);
   await expect(page.locator("main h1")).toHaveText("Få offerter på löpande bokföring");
 });
+
+test("buyer saves a firm, finds it in Mina uppdrag and extends an assignment", async ({ page }) => {
+  await page.goto("/foretag/rakna-ratt-studio");
+  const save = page.getByRole("button", { name: "Spara Räkna Rätt Studio" });
+  await expect(async () => {
+    await save.click();
+    await expect(page.getByRole("button", { name: "Ta bort Räkna Rätt Studio från sparade byråer" })).toHaveAttribute("aria-pressed", "true", { timeout: 1_000 });
+  }).toPass({ timeout: 20_000 });
+
+  await page.goto("/mina-uppdrag");
+  const saved = page.getByRole("region", { name: "Sparade byråer" });
+  await expect(saved.getByRole("link", { name: "Begär offert från Räkna Rätt Studio" })).toHaveAttribute("href", "/fa-offert?byra=rakna-ratt-studio");
+
+  await page.getByRole("button", { name: "Visa ett exempel med tre offerter" }).click();
+  await expect(page).toHaveURL(/\/mina-uppdrag\/example-/);
+  const deadline = page.locator(".job-header .job-card-meta");
+  const before = await deadline.textContent();
+  await page.getByRole("button", { name: "Förläng med 14 dagar" }).click();
+  await expect(deadline).not.toHaveText(before ?? "");
+  await page.getByRole("button", { name: "Förläng med 14 dagar" }).click();
+  await expect(page.getByRole("button", { name: "Förläng med 14 dagar" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Skriv ut jämförelsen" })).toBeVisible();
+});
+
+test("firm reuses its latest quote and its profile edit shows on the public profile", async ({ page }) => {
+  await signInAsAgency(page, "Nivå Ekonomipartner");
+  await page.goto("/byra/uppdrag/seed-start-lund");
+  await page.getByRole("button", { name: "Fyll i från senaste offerten" }).click({ timeout: 30_000 });
+  await expect(page.locator("#quote-amount")).not.toHaveValue("");
+  await expect(page.locator("#quote-message")).not.toHaveValue("");
+
+  await page.goto("/byra/profil");
+  await page.locator("#profile-tagline").fill("Fast månadspris och svar samma dag");
+  await page.getByRole("button", { name: "Spara profil och inställningar" }).click();
+  await page.goto("/foretag/niva-ekonomipartner");
+  await expect(page.locator(".profile-heading")).toContainText("Fast månadspris och svar samma dag");
+});

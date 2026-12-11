@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { SavedAgencies } from "@/components/marketplace/SavedAgencies";
 import { DemoNotice } from "@/components/marketplace/DemoNotice";
 import { LocalDataControls } from "@/components/marketplace/LocalDataControls";
 import { jobStatusLabels } from "@/data/marketplace-options";
@@ -94,6 +95,7 @@ export function BuyerDashboard() {
           <button type="button" className="text-button" onClick={addExample} disabled={creating}>{t("Lägg till ett exempeluppdrag med tre offerter", "Add an example assignment with three quotes")}</button>
         </p>
       )}
+      <SavedAgencies />
       <section className="account-section" aria-labelledby="buyer-data-heading">
         <h2 id="buyer-data-heading">{t("Lokal demodata", "Local demo data")}</h2>
         <p>{t("Återställ marknadsplatsen till ursprungsläget eller radera allt som sparats i den här webbläsaren.", "Reset the marketplace to its original state or delete everything saved in this browser.")}</p>
