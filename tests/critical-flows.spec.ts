@@ -118,7 +118,7 @@ test("language selector switches the whole site and persists the choice", async 
   await expect(page.getByRole("heading", { name: "Articles about business finances" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Categories" })).toBeVisible();
   await page.getByRole("searchbox", { name: "Search articles" }).fill("VAT report");
-  const englishTitle = "Book VAT report, VAT liability and VAT receivable (example accounting)";
+  const englishTitle = "Accounting for VAT report, VAT liability and VAT receivable (example accounting)";
   const englishArticle = page.getByRole("heading", { name: englishTitle, exact: true });
   await expect(englishArticle).toBeVisible();
   await englishArticle.getByRole("link").click();
