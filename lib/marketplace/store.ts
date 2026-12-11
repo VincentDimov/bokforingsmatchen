@@ -532,7 +532,7 @@ export async function listReviews(query: { agencyId?: string; jobId?: string } =
   return structuredClone(reviews).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
-export async function createReview(input: { jobId: string; rating: number; text: string; authorLabel: string }, buyerId: string = BUYER_ID): Promise<Review> {
+export async function createReview(input: { jobId: string; rating: number; text: string; authorLabel: string; authorLabelEn?: string }, buyerId: string = BUYER_ID): Promise<Review> {
   const rating = Math.round(input.rating);
   if (rating < 1 || rating > 5) throw new MarketplaceError("invalid", "Rating must be 1–5");
   return mutate((state) => {
@@ -548,6 +548,7 @@ export async function createReview(input: { jobId: string; rating: number; text:
       rating: rating as Review["rating"],
       text: input.text.trim(),
       authorLabel: input.authorLabel,
+      authorLabelEn: input.authorLabelEn,
       createdAt: nowIso(),
     };
     state.reviews.push(review);
