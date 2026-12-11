@@ -5,7 +5,14 @@ import { CTASection } from "@/components/CTASection";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceCard } from "@/components/ServiceCard";
-import { featuredAgencies } from "@/data/agencies";
+import { BuyerSteps } from "@/components/marketplace/BuyerSteps";
+import { CategoryGrid } from "@/components/marketplace/CategoryGrid";
+import { CategoryStartForm } from "@/components/marketplace/CategoryStartForm";
+import { LatestReviews } from "@/components/marketplace/LatestReviews";
+import { cities } from "@/data/cities";
+import { marketplaceCategories } from "@/data/marketplace-categories";
+import { MAX_QUOTES_PER_JOB } from "@/lib/marketplace/types";
+import { agencies, featuredAgencies } from "@/data/agencies";
 import { getFaqsByCategory } from "@/data/faqs";
 import { localizeFaq, localizeService } from "@/data/localization";
 import { services } from "@/data/services";
@@ -43,6 +50,8 @@ export default async function HomePage() {
         <div className="container hero-content">
           <p className="eyebrow">{t("En trygg start för företagets ekonomi", "A confident start for your company finances")}</p>
           <h1>{t("Hitta en redovisningsbyrå som passar ditt företag.", "Find an accounting firm that fits your business.")}</h1>
+          <p className="hero-lead">{t("Beskriv ditt ekonomiuppdrag en gång och få upp till fem offerter från byråer att jämföra – eller sök och välj själv.", "Describe your finance assignment once and receive up to five quotes from firms to compare – or search and choose yourself.")}</p>
+          <CategoryStartForm />
           <div className="hero-actions">
             <Link href="/fa-offert" className="button button-primary">{t("Matcha mig med en byrå", "Match me with a firm")}</Link>
             <Link href="/sok-byra" className="button button-outline">{t("Sök och jämför själv", "Search and compare")}</Link>
@@ -55,16 +64,8 @@ export default async function HomePage() {
       </section>
 
       <section className="section">
-        <div className="container how-panel">
-          <div className="panel-heading">
-            <h2>{t("Så fungerar det", "How it works")}</h2>
-            <Link href="/fa-offert">{t("Få gratis offert →", "Get a free quote →")}</Link>
-          </div>
-          <div className="how-grid">
-            <article className="how-step"><p className="how-step-number">01</p><h3>{t("Berätta kort om behovet", "Tell us what you need")}</h3><p>{t("Välj tjänster, företagstyp och ungefärlig omfattning. Det tar bara ett par minuter.", "Choose services, company type and approximate scope. It only takes a couple of minutes.")}</p></article>
-            <article className="how-step"><p className="how-step-number">02</p><h3>{t("Hitta relevanta profiler", "Find relevant profiles")}</h3><p>{t("Filtrera på ort, språk, kompetens och arbetssätt för att jämföra på dina villkor.", "Filter by location, language, expertise and working style to compare on your terms.")}</p></article>
-            <article className="how-step"><p className="how-step-number">03</p><h3>{t("Välj din partner", "Choose your partner")}</h3><p>{t("Jämför alternativ och ta nästa steg när du känner att upplägget passar.", "Compare your options and take the next step when the arrangement feels right.")}</p></article>
-          </div>
+        <div className="container">
+          <BuyerSteps />
         </div>
       </section>
 
@@ -81,11 +82,33 @@ export default async function HomePage() {
 
       <section className="section">
         <div className="container">
+          <SectionHeading eyebrow={t("Uppdragstyper", "Assignment types")} title={t("Vilket uppdrag vill du ha offerter på?", "Which assignment would you like quotes for?")} description={t("Välj en kategori för att se vad som brukar ingå, prisexempel och vad byråerna behöver veta.", "Choose a category to see what is usually included, price examples and what firms need to know.")} />
+          <CategoryGrid />
+          <p className="section-more"><Link href="/uppdrag">{t("Alla uppdragstyper →", "All assignment types →")}</Link></p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
           <div className="agency-section-top">
             <SectionHeading eyebrow={t("Utvalda profiler", "Featured profiles")} title={t("Byråer som är redo att hjälpa", "Firms ready to help")} description={t("Exempelprofiler med tydliga kompetenser, arbetssätt och prisindikationer.", "Sample profiles with clear expertise, working styles and price indications.")} />
             <Link href="/sok-byra" className="button button-outline">{t("Se alla byråer", "View all firms")}</Link>
           </div>
           <div className="agency-grid">{featuredAgencies.slice(0, 3).map((agency) => <AgencyCard key={agency.id} agency={agency} />)}</div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <dl className="stats-row" aria-label={t("Marknadsplatsen i siffror (demodata)", "The marketplace in numbers (demo data)")}>
+            <div><dt>{t("Byråprofiler", "Firm profiles")}</dt><dd>{agencies.length}</dd></div>
+            <div><dt>{t("Uppdragstyper", "Assignment types")}</dt><dd>{marketplaceCategories.length}</dd></div>
+            <div><dt>{t("Orter", "Cities")}</dt><dd>{cities.length}</dd></div>
+            <div><dt>{t("Offerter per uppdrag", "Quotes per assignment")}</dt><dd>{t(`upp till ${MAX_QUOTES_PER_JOB}`, `up to ${MAX_QUOTES_PER_JOB}`)}</dd></div>
+          </dl>
+          <p className="stats-note">{t("Siffrorna bygger på demodata i den här lokala versionen.", "The figures are based on demo data in this local version.")}</p>
+          <SectionHeading eyebrow={t("Senaste omdömena", "Latest reviews")} title={t("Köpare om avslutade uppdrag", "Buyers on completed assignments")} description={t("Omdömen lämnas först när ett uppdrag har markerats som slutfört.", "Reviews can only be left once an assignment has been marked as completed.")} />
+          <LatestReviews />
         </div>
       </section>
 

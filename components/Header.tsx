@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "./LanguageProvider";
 import type { Locale } from "@/lib/i18n";
 import { businessTools } from "@/data/business-tools";
+import { HeaderAccount } from "./marketplace/HeaderAccount";
 
 const navigation = [
   { href: "/sok-byra", label: "Sök byrå", english: "Find an accountant" },
@@ -135,6 +136,8 @@ export function Header() {
               </button>
               {isFirmMenuOpen && (
                 <div className="firm-popover" aria-label={t("För byråer", "For accounting firms")}>
+                  <Link href="/for-byraer" onClick={closeAll}>{t("Ta emot uppdrag", "Receive assignments")}</Link>
+                  <Link href="/byra/uppdrag" onClick={closeAll}>{t("Öppna uppdrag (demo)", "Open assignments (demo)")}</Link>
                   <Link href="/anslut-foretag" onClick={closeAll}>{t("Anslut din byrå", "List your firm")}</Link>
                   <Link href="/for-manga-kunder" onClick={closeAll}>{t("För många kunder", "Too many clients")}</Link>
                   <Link href="/priser" onClick={closeAll}>{t("Priser för byråer", "Pricing for firms")}</Link>
@@ -143,8 +146,9 @@ export function Header() {
             </div>
           </nav>
           <Link className="button button-primary header-cta" href="/fa-offert" onClick={closeAll}>
-            {t("Få gratis offert", "Get a free quote")}
+            {t("Beskriv ditt uppdrag", "Describe your assignment")}
           </Link>
+          <HeaderAccount onNavigate={closeAll} />
           <div className="language-menu" ref={languageMenu}>
             <button
               ref={languageButton}
@@ -206,9 +210,12 @@ export function Header() {
             ))}
             <p className="mobile-nav-section">{t("Verktyg", "Tools")}</p>
             {businessTools.map((tool) => <Link key={tool.slug} href={`/verktyg/${tool.slug}`} className="mobile-nav-link mobile-tool-link" onClick={closeAll}>{t(tool.titleSv, tool.titleEn)}</Link>)}
-            <Link href="/anslut-foretag" className="mobile-nav-link" onClick={closeAll}>{t("För byråer", "For accounting firms")}</Link>
+            <p className="mobile-nav-section">{t("Uppdrag och konto", "Assignments and account")}</p>
+            <HeaderAccount onNavigate={closeAll} variant="mobile" />
+            <Link href="/uppdrag" className="mobile-nav-link" onClick={closeAll}>{t("Alla uppdragstyper", "All assignment types")}</Link>
+            <Link href="/for-byraer" className="mobile-nav-link" onClick={closeAll}>{t("För byråer", "For accounting firms")}</Link>
             <Link href="/priser" className="mobile-nav-link" onClick={closeAll}>{t("Priser", "Pricing")}</Link>
-            <Link href="/fa-offert" className="button button-primary mobile-quote" onClick={closeAll}>{t("Få gratis offert", "Get a free quote")}</Link>
+            <Link href="/fa-offert" className="button button-primary mobile-quote" onClick={closeAll}>{t("Beskriv ditt uppdrag", "Describe your assignment")}</Link>
           </div>
         </nav>
       )}

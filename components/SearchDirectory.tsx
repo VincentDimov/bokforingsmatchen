@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AgencyCard } from "@/components/AgencyCard";
 import { cities, getCityBySlug, popularCities } from "@/data/cities";
@@ -159,6 +160,7 @@ export function SearchDirectory() {
             </select>
           </label>
         </div>
+        <QuoteRequestBanner city={filters.city} service={filters.service} />
         <div className="directory-results">
           {results.length > 0 ? results.map((agency) => <AgencyCard key={agency.id} agency={agency} />) : (
             <div className="empty-state">
@@ -176,6 +178,25 @@ export function SearchDirectory() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Prompts the visitor to let firms quote instead of contacting them one by one. */
+function QuoteRequestBanner({ city, service }: { city: string; service: string }) {
+  const { locale, t } = useLanguage();
+  const rawCity = city ? getCityBySlug(city) : undefined;
+  const cityName = rawCity ? localizeCity(rawCity, locale).name : "";
+  const params = new URLSearchParams();
+  if (service) params.set("tjanst", service);
+  if (rawCity) params.set("ort", rawCity.slug);
+  const query = params.toString();
+  return (
+    <div className="quote-banner">
+      <p>{t("Spara tid: beskriv uppdraget en gång och låt upp till fem byråer lämna offert.", "Save time: describe the assignment once and let up to five firms send a quote.")}</p>
+      <Link className="button button-orange" href={query ? `/fa-offert?${query}` : "/fa-offert"}>
+        {cityName ? t(`Få offerter från byråer i ${cityName}`, `Get quotes from firms in ${cityName}`) : t("Få offerter från flera byråer", "Get quotes from several firms")}
+      </Link>
     </div>
   );
 }

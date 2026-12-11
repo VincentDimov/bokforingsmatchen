@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CTASection } from "@/components/CTASection";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { SectionHeading } from "@/components/SectionHeading";
+import { CategoryGrid } from "@/components/marketplace/CategoryGrid";
 import { getAgenciesForCity } from "@/data/agencies";
 import { citySlugs, getCityBySlug, getRelatedCities } from "@/data/cities";
 import { getFaqsForCity } from "@/data/faqs";
@@ -160,9 +161,14 @@ export default async function CityPage({ params }: CityPageProps) {
           </p>
           <h1>{t(`Hitta en redovisningsbyrå i ${city.name}`, `Find an accounting firm in ${city.name}`)}</h1>
           <p>{city.intro}</p>
-          <Link href={`/fa-offert?ort=${city.slug}`} className="button button-primary" style={{ marginTop: 24 }}>
-            {t("Få gratis offert", "Get a free quote")}
-          </Link>
+          <div className="hero-actions hero-actions-left">
+            <Link href={`/fa-offert?ort=${city.slug}`} className="button button-primary">
+              {t(`Få offerter från byråer i ${city.name}`, `Get quotes from firms in ${city.name}`)}
+            </Link>
+            <Link href={`/uppdrag/bokforing/${city.slug}`} className="button button-outline">
+              {t("Se uppdragstyper och priser", "See assignment types and prices")}
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -233,6 +239,17 @@ export default async function CityPage({ params }: CityPageProps) {
               </p>
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionHeading
+            eyebrow={t("Begär offerter", "Request quotes")}
+            title={t(`Vilket uppdrag vill du ha hjälp med i ${city.name}?`, `Which assignment do you need help with in ${city.name}?`)}
+            description={t("Välj en uppdragstyp för att se vad som ingår och få offerter från byråer som arbetar i området.", "Choose an assignment type to see what is included and get quotes from firms that work in the area.")}
+          />
+          <CategoryGrid citySlug={city.slug} cityName={city.name} />
         </div>
       </section>
 

@@ -901,3 +901,51 @@ ul { margin: 0; padding: 0; }
   .quote-card-actions { align-items: stretch; width: 100%; }
   .agency-nav { width: 100%; }
 }
+
+/* Marketplace reviews on agency profiles */
+.review-average { margin: 0 0 18px; color: var(--navy); font-size: 1.05rem; font-weight: 800; }
+.review-average span { color: var(--orange); }
+.review-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; list-style: none; }
+.review-card { display: grid; gap: 10px; align-content: start; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+.review-stars { margin: 0; color: var(--orange); letter-spacing: .08em; }
+.review-card blockquote { margin: 0; color: var(--ink, #10203f); line-height: 1.6; }
+.review-meta { margin: 0; color: var(--muted); font-size: .82rem; }
+
+/* Header account link and notification counter */
+.account-link { position: relative; display: inline-flex; height: 42px; padding: 0 11px; align-items: center; gap: 7px; flex: 0 0 auto; border: 1px solid rgba(7,36,113,.16); border-radius: 13px; color: var(--navy); background: rgba(255,255,255,.64); font-size: .82rem; font-weight: 750; white-space: nowrap; }
+.account-link:hover { border-color: rgba(7,36,113,.42); background: var(--white); }
+.account-link svg { width: 19px; height: 19px; flex: 0 0 auto; }
+.notification-count { display: inline-grid; min-width: 20px; height: 20px; padding: 0 5px; place-items: center; border-radius: 999px; color: var(--white); background: #c8323f; font-size: .68rem; font-weight: 800; line-height: 1; }
+.account-link .notification-count { position: absolute; top: -7px; right: -7px; }
+.mobile-account-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mobile-navigation { max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 1280px) {
+  .account-link { width: 44px; padding: 0; justify-content: center; }
+  .account-link-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; clip-path: inset(50%); }
+}
+
+/* Home marketplace additions */
+.hero-lead { max-width: 640px; margin: 18px auto 0; color: var(--muted); font-size: 1.08rem; }
+.hero .category-start { margin-inline: auto; }
+.section-more { margin: 22px 0 0; font-weight: 750; }
+.section-more a { color: var(--navy); }
+.stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; }
+.stats-row div { padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+.stats-row dt { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.stats-row dd { margin: 6px 0 0; color: var(--navy); font-family: "Bricolage Grotesque", sans-serif; font-size: 1.9rem; font-weight: 800; letter-spacing: -.03em; }
+.stats-note { margin: 10px 0 40px; color: var(--muted); font-size: .8rem; }
+@media (max-width: 760px) {
+  .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats-row dd { font-size: 1.5rem; }
+}
+
+.quote-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; margin: 0 0 18px; padding: 16px 18px; border: 1px solid #f4d2a6; border-radius: 16px; background: #fff8ef; }
+.quote-banner p { margin: 0; max-width: 460px; color: #5b4527; font-size: .9rem; font-weight: 600; }
+
+.article-cta { margin-top: 44px; padding: clamp(22px, 4vw, 32px); border-radius: 22px; color: var(--white); background: var(--navy); }
+.article-content .article-cta h2 { margin-top: 6px; color: var(--white); font-size: 1.55rem; }
+.article-content .article-cta p:not(.eyebrow) { color: rgba(255,255,255,.82); }
+.article-cta .eyebrow { color: #ffc77f; }
+.article-cta .button-outline { color: var(--white); border-color: rgba(255,255,255,.5); background: transparent; }
+.article-side .article-side-cta { margin-top: 18px; }
+.tools-popover { left: -36px; width: 440px; }

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { getKnowledgeArticle } from "@/data/knowledge-articles";
 import { categoryLabel, subcategoryLabel } from "@/data/knowledge-taxonomy";
+import { categoryForKnowledgeArticle } from "@/data/marketplace-categories";
 import { getServerLanguage } from "@/lib/i18n-server";
 
 interface ArticlePageProps { params: Promise<{ slug: string }> }
@@ -21,6 +23,10 @@ export default async function KnowledgeArticlePage({ params }: ArticlePageProps)
   if (!article) notFound();
   const category = categoryLabel(article.category, locale);
   const subcategory = subcategoryLabel(article.category, article.subcategory, locale);
+  const marketplaceCategory = categoryForKnowledgeArticle(article.category, article.subcategory);
+  const assignmentName = marketplaceCategory.name[locale];
+  const assignmentLower = assignmentName.charAt(0).toLowerCase() + assignmentName.slice(1);
+  const quoteHref = `/fa-offert?tjanst=${marketplaceCategory.serviceId}`;
 
   return (
     <>
@@ -49,11 +55,22 @@ export default async function KnowledgeArticlePage({ params }: ArticlePageProps)
                 </div>
               );
             })}
+            <aside className="article-cta" aria-label={t("Få hjälp av en byrå", "Get help from a firm")}>
+              <p className="eyebrow">{t("Vill du lämna över det här?", "Want to hand this over?")}</p>
+              <h2>{t(`Få offerter på ${assignmentLower}`, `Get quotes for ${assignmentLower}`)}</h2>
+              <p>{t("Beskriv uppdraget kort så kan upp till fem byråer lämna pris och upplägg. Du jämför i lugn och ro och väljer själv.", "Briefly describe the assignment and up to five firms can send a price and approach. Compare at your own pace and choose yourself.")}</p>
+              <div className="hero-actions hero-actions-left">
+                <Link className="button button-primary" href={quoteHref}>{t("Beskriv ditt uppdrag", "Describe your assignment")}</Link>
+                <Link className="button button-outline" href={`/uppdrag/${marketplaceCategory.slug}`}>{t("Se vad som ingår och priser", "See scope and prices")}</Link>
+              </div>
+            </aside>
           </article>
           <aside className="article-side">
             <p>{t("Artikelämne", "Article topic")}</p>
             <span>{category}</span>
             <span>{subcategory}</span>
+            <p className="article-side-cta">{t("Behöver du hjälp?", "Need help?")}</p>
+            <Link href={quoteHref}>{t(`Få offerter på ${assignmentLower} →`, `Get quotes for ${assignmentLower} →`)}</Link>
           </aside>
         </div>
       </main>

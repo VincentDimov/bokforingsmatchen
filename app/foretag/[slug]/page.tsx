@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AgencyCard } from "@/components/AgencyCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CTASection } from "@/components/CTASection";
+import { AgencyReviews } from "@/components/marketplace/AgencyReviews";
 import { SectionHeading } from "@/components/SectionHeading";
 import { agencies, getAgencyBySlug, getAgencyOrFallback } from "@/data/agencies";
 import { getCityBySlug } from "@/data/cities";
@@ -173,7 +174,7 @@ export default async function AgencyProfilePage({ params }: AgencyPageProps) {
               </div>
             </div>
             <Link href={`/fa-offert?byra=${encodeURIComponent(agency.slug)}`} className="button button-primary">
-              {t("Be om offert", "Request a quote")}
+              {t("Begär offert från denna byrå", "Request a quote from this firm")}
             </Link>
           </div>
         </div>
@@ -271,6 +272,10 @@ export default async function AgencyProfilePage({ params }: AgencyPageProps) {
           </aside>
         </div>
       </section>
+
+      {!isGeneratedProfile && (
+        <AgencyReviews agencyId={rawAgency.id} agencyName={agency.name} agencySlug={agency.slug} />
+      )}
 
       {relatedAgencies.length > 0 && (
         <section className="section section-sky">
