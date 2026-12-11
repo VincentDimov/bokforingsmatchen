@@ -59,3 +59,36 @@ Beslut som fattats utan att fråga, med motivering. Nyast sist inom varje avsnit
     följer samma mönster som befintliga sidor (canonical, metadata, sitemap). Kontosidor
     (`/mina-uppdrag`, `/byra/*`, `/logga-in`) får dessutom egen `noindex, nofollow` och
     ligger inte i sitemap.
+
+## Integration (fas 5)
+
+19. **Headerns CTA heter "Beskriv ditt uppdrag".** Länken "Få gratis offert →" finns kvar i
+    startsidans så-fungerar-det-panel, så befintliga länkar och tester fortsätter att fungera.
+20. **Konto och notiser i headern.** Gäster ser "Logga in (demo)". Inloggade ser en klocka med
+    räknare som leder till *Mina uppdrag* eller byråkontot. Länken är en ikonknapp med
+    tillgängligt namn ("Mina uppdrag, 4 nya händelser") för att headern ska rymmas på båda
+    språken. Den engelska headern växlar till menyknappen under 1 240 px.
+21. **Gäster rör inte datalagret.** Headern och startsidans omdömen läser inte och skriver inte
+    marknadsplatsdata för besökare utan session. Startsidan visar seedens omdömen tills lokal
+    data finns. Ett vanligt besök fyller alltså inte webbläsarens lagring.
+22. **"Begär offert från denna byrå"** ersätter profilens "Be om offert" och leder till
+    `/fa-offert?byra=<slug>`. Omdömen visas i en egen sektion `#omdomen` på profilen.
+23. **Kontextuell CTA i artiklar** läggs sist i artikeln (syns även i mobil) och som en länk i
+    sidomenyn. Uppdragstypen väljs från artikelns kategori och underkategori.
+24. **Byrån väljer själv vad som ingår** i offerten. Inget förbockas eftersom uppdraget laddas
+    asynkront och offerten ska spegla byråns faktiska åtagande. Typiska poster sorteras först.
+
+## SEO och juridik (fas 6)
+
+25. **`robots.txt` lämnas orörd.** Kontosidor stängs med `noindex` i metadata i stället för
+    `Disallow`, så att sökmotorer kan läsa noindex-signalen.
+26. **Integritetspolicyn och villkoren** har egna avsnitt `#marknadsplats`. Knapparna för
+    återställning och radering finns både i *Mina uppdrag* och i integritetspolicyn.
+
+## Tester (fas 7)
+
+27. **Enhetstester i Playwright.** Inga nya beroenden: de rena reglerna testas i Playwright-
+    runnern utan webbläsarsida, med seeden som testdata.
+28. **Hydreringssäkra bekräftelser i testerna.** Knappar som öppnar en inline-bekräftelse
+    klickas om tills bekräftelsen syns, eftersom ett klick före hydrering annars kan försvinna
+    när många tester körs parallellt.

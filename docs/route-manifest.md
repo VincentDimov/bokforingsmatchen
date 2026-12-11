@@ -35,3 +35,22 @@ This local demo was mapped from the public route structure of Redovisningskollen
 ## Knowledge bank
 
 The knowledge bank contains all 786 articles from the local `Bokforingstips_omskrivna_artiklar.docx` file. The importer preserves headings, paragraphs, lists, 1,492 tables and two embedded images in document order while omitting all 786 source URL paragraphs. Every article route is included in the sitemap. Categories, subcategories, article titles, paragraphs, lists and table text are available in Swedish and English. Both languages share slugs, block structure and images.
+
+## Quote marketplace
+
+The marketplace adds these routes. Public pages have canonical URLs and are listed in the sitemap; account pages carry `noindex, nofollow` and are left out of it.
+
+| Route | Type | Sitemap |
+| --- | --- | --- |
+| `/uppdrag` | Static overview of the 10 assignment types | Yes |
+| `/uppdrag/[kategori]` | 10 statically generated category pages | Yes |
+| `/uppdrag/[kategori]/[city]` | 150 statically generated category × city pages | Yes |
+| `/for-byraer` | Static page for firms | Yes |
+| `/logga-in` | Demo role picker (`?roll=byra`, `?next=`) | No |
+| `/mina-uppdrag`, `/mina-uppdrag/[id]` | Buyer account, client-rendered from local storage | No |
+| `/byra` | Redirects to `/byra/uppdrag` | No |
+| `/byra/uppdrag`, `/byra/uppdrag/[id]`, `/byra/offerter`, `/byra/profil` | Firm account, client-rendered from local storage | No |
+
+Category slugs: `bokforing`, `lon`, `bokslut`, `revision`, `deklaration`, `cfo`, `bolagsbildning`, `bouppteckning`, `upparbetning`, `privat-deklaration`.
+
+`/fa-offert` keeps `tjanst`, `tjanster`, `ort` and `byra`. `tjanst` and `tjanster` also accept the new service ids and the category slugs above.

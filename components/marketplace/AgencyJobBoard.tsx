@@ -102,7 +102,7 @@ function JobBoard({ agency }: { agency: Agency }) {
                   <p className="job-card-desc">{jobDescription(job, locale).slice(0, 160)}{jobDescription(job, locale).length > 160 ? "…" : ""}</p>
                   <div className="job-card-badges">
                     {isNewJob(job) && <span className="badge new-badge">{t("Ny", "New")}</span>}
-                    <span className={full ? "badge full-badge" : "badge soft"}>{t(`${count} offerter av ${job.maxQuotes}`, `${count} of ${job.maxQuotes} quotes`)}</span>
+                    <span className={full ? "badge full-badge" : "badge soft"}>{t(`${count} av ${job.maxQuotes} offerter`, `${count} of ${job.maxQuotes} quotes`)}</span>
                     {mine && <span className="badge">✓ {t("Du har lämnat offert", "You have quoted")}</span>}
                     {job.preferredAgencySlug === agency.slug && <span className="badge new-badge">{t("Köparen önskar er byrå", "The buyer asked for your firm")}</span>}
                     {data.account && hasWatches && jobMatchesWatch(job, data.account) && <span className="badge soft">{t("Matchar bevakning", "Matches a watch")}</span>}

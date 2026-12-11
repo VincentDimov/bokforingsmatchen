@@ -101,7 +101,7 @@ function JobDetail({ agency, jobId }: { agency: Agency; jobId: string }) {
           <h2>{jobTitle(job, locale)}</h2>
           <div className="job-card-badges">
             <span className={`status-badge status-${status}`}>{jobStatusLabels[status][locale]}</span>
-            <span className={eligibility.activeCount >= job.maxQuotes ? "badge full-badge" : "badge soft"} data-testid="quote-count">{t(`${eligibility.activeCount} offerter av ${job.maxQuotes}`, `${eligibility.activeCount} of ${job.maxQuotes} quotes`)}</span>
+            <span className={eligibility.activeCount >= job.maxQuotes ? "badge full-badge" : "badge soft"} data-testid="quote-count">{t(`${eligibility.activeCount} av ${job.maxQuotes} offerter`, `${eligibility.activeCount} of ${job.maxQuotes} quotes`)}</span>
           </div>
         </div>
       </header>

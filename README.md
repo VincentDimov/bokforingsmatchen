@@ -1,12 +1,13 @@
 # Bokföringsmatchen
 
-En lokal, responsiv och tvåspråkig demo för att jämföra redovisningsbyråer, beräkna ett indikativt pris och läsa ekonomiguider. Hela webbplatsen kan växlas mellan svenska och engelska. Projektet är byggt med Next.js, React och TypeScript och fungerar helt utan externa API:er eller kontoanslutningar.
+En lokal, responsiv och tvåspråkig demo för att jämföra redovisningsbyråer, begära och jämföra offerter på ekonomiuppdrag, beräkna ett indikativt pris och läsa ekonomiguider. Hela webbplatsen kan växlas mellan svenska och engelska. Projektet är byggt med Next.js, React och TypeScript och fungerar helt utan externa API:er eller kontoanslutningar.
 
-> **Demo-data:** Byråer, kontaktuppgifter, omdömen och prisuppgifter är fiktiva. Offertförfrågningar sparas endast lokalt i webbläsaren.
+> **Demo-data:** Byråer, kontaktuppgifter, omdömen, uppdrag, offerter och prisuppgifter är fiktiva. Allt som skapas i offertflödet och på marknadsplatsen sparas endast lokalt i webbläsaren.
 
 ## Innehåll
 
 - [Kom igång](#kom-igång)
+- [Offertmarknadsplats](#offertmarknadsplats)
 - [Skript](#skript)
 - [Funktioner](#funktioner)
 - [Svenska och engelska](#svenska-och-engelska)
@@ -75,6 +76,17 @@ npx playwright install chromium
 - Stöd för förifyllda tjänster, ort och vald byrå genom query-parametrar.
 - Insända demo-leads sparas i `localStorage` under `bokforingsmatchen-leads`.
 - Ingen information skickas till en extern server.
+
+### Offertmarknadsplats
+
+Köpare beskriver ett ekonomiuppdrag en gång och får upp till fem offerter från byråer att jämföra. Allt körs lokalt i webbläsaren.
+
+- **Uppdragstyper:** tio kategorier (löpande bokföring, lön, bokslut, revision, deklaration, CFO-tjänster, bolagsbildning, bouppteckning, upparbetning och privat deklaration) med egna landningssidor per kategori och ort, prisexempel, FAQ och strukturerad data.
+- **Köparflödet:** `/fa-offert` har kategoristyrda följdfrågor, omsättning, verifikationer, system, önskad start, budget, rubrik och bifogade filnamn. Utkast sparas automatiskt. Efter inskick visas ett referensnummer (`BM-år-löpnummer`) och uppdraget hamnar i *Mina uppdrag*.
+- **Köparens konto:** jämförelsetabell med uppskattad årskostnad, betyg, svarstid och startdatum, sortering, meddelanden per byrå, acceptera/avböj (övriga väntande offerter avböjs automatiskt), stäng uppdrag, markera som slutfört och lämna omdöme som visas på byråns profil.
+- **Byråsidan:** demoinloggning som byrå, uppdragstavla med filter och bevakningar, anonymiserad uppdragsvy, offertformulär (fast pris per månad, totalpris eller timpris), spärr vid fem aktiva offerter, egna offerter med meddelanden och tillbakadragning, profil- och notisinställningar samt demokrediter eller fri offertering kopplat till `/priser#marknadsplats`.
+- **Integration:** headerns *Beskriv ditt uppdrag*, *Logga in (demo)* och notisklocka med räknare, startsidans kategoriväljare, fyrstegsguide, kategorikort, demosiffror och senaste omdömen, omdömen och *Begär offert från denna byrå* på profiler, offert-CTA på ortsidor och i sökningen samt kontextuell CTA i varje kunskapsbanksartikel.
+- **Integritet:** köparens kontaktuppgifter visas för en byrå först när dess offert har accepterats. Demodata kan återställas och all lokal data raderas från *Mina uppdrag* och integritetspolicyn.
 
 ### Priskalkylator
 
@@ -149,9 +161,20 @@ Mer information om route-täckningen finns i [docs/route-manifest.md](docs/route
 
 | Route | Syfte |
 | --- | --- |
-| `/` | Startsida med tjänster, byråurval och FAQ |
+| `/` | Startsida med kategoriväljare, så fungerar det, tjänster, uppdragstyper, byråurval, omdömen och FAQ |
 | `/sok-byra` | Sök och filtrera lokala demo-byråer |
-| `/fa-offert` | Interaktivt offertflöde |
+| `/fa-offert` | Offertflödet som skapar ett uppdrag på marknadsplatsen |
+| `/uppdrag` | Översikt över alla uppdragstyper |
+| `/uppdrag/[kategori]` | Kategorisida med innehåll, prisexempel och FAQ (10 kategorier) |
+| `/uppdrag/[kategori]/[city]` | Kategori per ort (150 sidor) |
+| `/mina-uppdrag` | Köparens uppdrag (noindex) |
+| `/mina-uppdrag/[id]` | Offertjämförelse, meddelanden, accept, avslut och omdöme (noindex) |
+| `/logga-in` | Demoinloggning som köpare eller byrå (noindex) |
+| `/for-byraer` | Så fungerar marknadsplatsen för byråer |
+| `/byra/uppdrag` | Byråns uppdragstavla med filter och bevakningar (noindex) |
+| `/byra/uppdrag/[id]` | Anonymiserat uppdrag och offertformulär (noindex) |
+| `/byra/offerter` | Byråns offerter och meddelanden (noindex) |
+| `/byra/profil` | Profil, bevakningar, notiser och plan (noindex) |
 | `/priskalkylator` | Indikativ prisberäkning |
 | `/verktyg` | Översikt över de fem ekonomiverktygen |
 | `/verktyg/[slug]` | Moms, milersättning, representation, lön/utdelning och utdelningsutrymme |
@@ -198,7 +221,28 @@ Några centrala filer:
 - `components/Header.tsx` – jordglobsknapp och tillgänglig språkvalsmeny
 - `lib/calculator.ts` – den deterministiska prisberäkningsmodellen
 - `lib/leads.ts` – lokal adapter för offertförfrågningar
+- `data/marketplace-categories.ts` – uppdragstyper, följdfrågor, prisexempel och FAQ
+- `data/marketplace-options.ts` – tvåspråkiga svarsalternativ och statusnamn
+- `lib/marketplace/types.ts` – domänmodellen (Job, Quote, Message, Review, AgencyAccount)
+- `lib/marketplace/logic.ts` – rena regler: statusövergångar, offertspärr, årskostnad, sortering och filter
+- `lib/marketplace/store.ts` – asynkront datalager ovanpå `localStorage`, migrering och demohjälpare
+- `lib/marketplace/seed.ts` – deterministisk demodata
+- `lib/marketplace/session.ts` – demoinloggning som köpare eller byrå
+- `components/marketplace/` – köpar-, byrå- och integrationskomponenter
+- `scripts/capture-marketplace-screenshots.mjs` – skärmdumpar och layoutkontroll för marknadsplatsen
 - `tests/critical-flows.spec.ts` – regressionsflöden i desktop- och mobilvy
+- `tests/marketplace.spec.ts` – marknadsplatsens flöden för köpare och byrå
+- `tests/marketplace-logic.spec.ts` – enhetstester av marknadsplatsens regler
+
+### Byta till en riktig backend
+
+Alla komponenter går via de asynkrona funktionerna i `lib/marketplace/store.ts` (`listJobs`, `createJob`, `createQuote`, `acceptQuote`, `sendMessage`, `createReview` med flera). För att använda en server:
+
+1. Behåll funktionernas signaturer och ersätt kroppen med anrop till ett API, t.ex. `fetch("/api/jobs")`. Kasta `MarketplaceError` med samma felkoder så att gränssnittets felmeddelanden fortsätter att fungera.
+2. Flytta reglerna i `lib/marketplace/logic.ts` till servern oförändrade – modulen är ren och har inga webbläsarberoenden – så att spärren på fem offerter, statusövergångar och dold kontaktinformation kontrolleras där.
+3. Ersätt `lib/marketplace/session.ts` med riktig autentisering och låt servern avgöra roll och byrå.
+4. Ersätt `subscribe` med en realtidskanal eller polling. Gränssnittet laddar om data när prenumerationen meddelar en ändring.
+5. Migrera befintliga `localStorage`-data genom att läsa `bokforingsmatchen-marketplace` en gång och skicka uppdragen till servern.
 
 ## Data och integritet
 
@@ -206,6 +250,9 @@ Projektet är en lokal demo och har inga konfigurerade externa tjänster eller m
 
 - Formulärdata lämnar inte webbläsaren.
 - Inskickade demo-leads och intresseanmälningar sparas i lokal webbläsarlagring när den är tillgänglig.
+- Marknadsplatsen sparar uppdrag, offerter, meddelanden, omdömen och byråinställningar under `bokforingsmatchen-marketplace`, demorollen under `bokforingsmatchen-session` och formulärutkast under `bokforingsmatchen-quote-draft`. Bifogade filer sparas aldrig, bara filnamnen.
+- Äldre förfrågningar i `bokforingsmatchen-leads` migreras till uppdrag en gång. Nyckeln lämnas orörd och nya förfrågningar skrivs fortfarande dit. Migrerade poster noteras i `bokforingsmatchen-leads-migrated`.
+- *Återställ demodata* tar bort egna uppdrag och återskapar demodatan. *Radera all lokal data* tar bort alla `bokforingsmatchen-`-nycklar men lämnar språkcookien.
 - Språkvalet sparas i den nödvändiga förstapartscookien `bokforingsmatchen-language` i högst ett år. Cookien innehåller endast `sv` eller `en`, gäller för webbplatsens egen domän och används enbart för att komma ihåg visningsspråket.
 - Inga externa analys- eller marknadsföringsskript tar emot språkvalet eller innehållet i lokal lagring.
 - Inga riktiga företagsprofiler, logotyper eller kontaktuppgifter används.
@@ -232,3 +279,13 @@ Playwright täcker de viktigaste flödena i desktop-Chromium och en emulerad iPh
 - språkväxling, kvarstående språkval och återgång till svenska
 - svensk och engelsk navigation i Kunskapsbanken
 - kategorifilter, underkategorier, artikelsökning, artikelroute och tabellåtergivning
+- köpare skapar ett uppdrag via en kategorisida, ser bekräftelsen och hittar uppdraget i *Mina uppdrag*
+- byrå loggar in, lämnar offert och nästa byrå möter spärren vid fem offerter
+- köpare jämför, skriver till en byrå, accepterar, ser övriga avböjda, slutför och lämnar omdöme som visas på profilen
+- migrering av äldre förfrågningar, återställning och radering av lokal data
+- språkbyte på marknadsplatsens sidor med bevarad URL och state
+- enhetstester av statusövergångar, offertspärr, årskostnad, sortering, filter och seed
+
+Om skalet har `NODE_ENV=production` startar inte `next dev`. Kör då testerna med `env -u NODE_ENV npm test`.
+
+Skärmdumpar av marknadsplatsen på svenska och engelska i desktop- och mobilvy finns i `visuals/marketplace/`. De kan tas om med `node scripts/capture-marketplace-screenshots.mjs` mot en körande utvecklingsserver.

@@ -59,9 +59,9 @@ function destination(session: DemoSession): string {
 
 function notificationTitle(summary: NotificationSummary, t: (sv: string, en: string) => string): string {
   const parts: string[] = [];
-  if (summary.newQuotes) parts.push(t(`${summary.newQuotes} nya offerter`, `${summary.newQuotes} new quotes`));
-  if (summary.unreadMessages) parts.push(t(`${summary.unreadMessages} olästa meddelanden`, `${summary.unreadMessages} unread messages`));
-  if (summary.newJobs) parts.push(t(`${summary.newJobs} nya uppdrag i era bevakningar`, `${summary.newJobs} new assignments in your watches`));
+  if (summary.newQuotes) parts.push(summary.newQuotes === 1 ? t("1 ny offert", "1 new quote") : t(`${summary.newQuotes} nya offerter`, `${summary.newQuotes} new quotes`));
+  if (summary.unreadMessages) parts.push(summary.unreadMessages === 1 ? t("1 oläst meddelande", "1 unread message") : t(`${summary.unreadMessages} olästa meddelanden`, `${summary.unreadMessages} unread messages`));
+  if (summary.newJobs) parts.push(summary.newJobs === 1 ? t("1 nytt uppdrag i era bevakningar", "1 new assignment in your watches") : t(`${summary.newJobs} nya uppdrag i era bevakningar`, `${summary.newJobs} new assignments in your watches`));
   return parts.length ? parts.join(" · ") : t("Inga nya händelser", "No new updates");
 }
 

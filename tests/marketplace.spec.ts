@@ -100,9 +100,10 @@ test("buyer creates an assignment from a category page and finds it in Mina uppd
 test("firm quotes on an assignment and the next firm meets the five-quote lock", async ({ page }) => {
   await signInAsAgency(page, "Räkna Rätt Studio");
   const card = page.getByTestId("agency-job").filter({ hasText: "Löpande bokföring för konsultbolag" });
-  await expect(card).toContainText("4 offerter av 5");
+  await expect(card).toContainText("4 av 5 offerter");
   await card.getByRole("link").first().click();
-  await expect(page).toHaveURL(/\/byra\/uppdrag\/seed-konsult-sthlm$/);
+  // The first visit may wait for the dev server to compile the route.
+  await expect(page).toHaveURL(/\/byra\/uppdrag\/seed-konsult-sthlm$/, { timeout: 30_000 });
   await expect(page.getByTestId("quote-count")).toContainText("4");
   // Buyer contact details stay hidden before acceptance.
   await expect(page.locator("main")).not.toContainText("@");

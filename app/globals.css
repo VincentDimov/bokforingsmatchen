@@ -919,10 +919,13 @@ ul { margin: 0; padding: 0; }
 .account-link .notification-count { position: absolute; top: -7px; right: -7px; }
 .mobile-account-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .mobile-navigation { max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); overflow-y: auto; overscroll-behavior: contain; }
-@media (max-width: 1280px) {
-  .account-link { width: 44px; padding: 0; justify-content: center; }
-  .account-link-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; clip-path: inset(50%); }
+/* The account link is icon-only; its name comes from the visually hidden label or aria-label. */
+.account-link { width: 44px; padding: 0; justify-content: center; }
+.account-link-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; clip-path: inset(50%); }
+@media (max-width: 1360px) {
+  .desktop-navigation { gap: 18px; }
 }
+#omdomen, #marknadsplats { scroll-margin-top: 88px; }
 
 /* Home marketplace additions */
 .hero-lead { max-width: 640px; margin: 18px auto 0; color: var(--muted); font-size: 1.08rem; }
@@ -949,3 +952,12 @@ ul { margin: 0; padding: 0; }
 .article-cta .button-outline { color: var(--white); border-color: rgba(255,255,255,.5); background: transparent; }
 .article-side .article-side-cta { margin-top: 18px; }
 .tools-popover { left: -36px; width: 440px; }
+@media (max-width: 500px) {
+  .account-link { margin-right: 4px; }
+}
+.brand-link { flex-shrink: 0; }
+html[lang="en"] .desktop-navigation { gap: 16px; }
+@media (max-width: 1240px) {
+  html[lang="en"] .desktop-navigation { display: none; }
+  html[lang="en"] .mobile-menu-trigger { display: grid; }
+}
