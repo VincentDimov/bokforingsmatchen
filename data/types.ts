@@ -4,13 +4,27 @@
  * components as a source of truth.
  */
 
-export type ServiceId =
+export type CoreServiceId =
   | "bookkeeping"
   | "payroll"
   | "annual-closing"
   | "tax-return"
   | "financial-advice"
   | "company-formation";
+
+/**
+ * Finance services that only exist as marketplace assignment categories. They
+ * are kept apart from the core directory services so existing filters, cards
+ * and agency records stay unchanged.
+ */
+export type MarketplaceServiceId =
+  | "audit"
+  | "cfo-services"
+  | "cleanup"
+  | "estate"
+  | "private-tax";
+
+export type ServiceId = CoreServiceId | MarketplaceServiceId;
 
 export type CitySlug =
   | "stockholm"
@@ -36,7 +50,7 @@ export interface Service {
   name: string;
   shortName: string;
   description: string;
-  icon: "calculator" | "receipt" | "file-check" | "badge-percent" | "chart" | "rocket";
+  icon: "calculator" | "receipt" | "file-check" | "badge-percent" | "chart" | "rocket" | "shield" | "compass" | "broom" | "scroll" | "person";
   href: string;
   priceHint: string;
   /** Used for featured service cards on the local demo. */

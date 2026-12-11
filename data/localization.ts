@@ -38,6 +38,36 @@ const serviceCopy: Record<Service["id"], Pick<Service, "name" | "shortName" | "d
     description: "Get started with the right company form, sound routines and a sustainable finance process from day one.",
     priceHint: "Practical support from the start",
   },
+  audit: {
+    name: "Statutory audit",
+    shortName: "Audit",
+    description: "An authorised or approved auditor reviews the annual accounts and the management of the company.",
+    priceHint: "Quoted according to company size",
+  },
+  "cfo-services": {
+    name: "Interim finance director (CFO)",
+    shortName: "CFO",
+    description: "An experienced part-time finance director for management reporting, financing, budgets and board support.",
+    priceHint: "Hourly or a fixed monthly fee",
+  },
+  cleanup: {
+    name: "Bookkeeping catch-up",
+    shortName: "Catch-up",
+    description: "Catch up on overdue bookkeeping, reconciliations and returns before the next deadline.",
+    priceHint: "Fixed price per period or hourly",
+  },
+  estate: {
+    name: "Estate inventory",
+    shortName: "Estate inventory",
+    description: "Help preparing and registering the estate inventory and filing the estate's tax return.",
+    priceHint: "Usually a fixed price",
+  },
+  "private-tax": {
+    name: "Personal tax return",
+    shortName: "Personal tax",
+    description: "Tax return support for individuals who have sold shares or a home, let property or earned income abroad.",
+    priceHint: "Fixed price per return",
+  },
 };
 
 export function localizeService(service: Service, locale: Locale): Service {
